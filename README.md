@@ -13,3 +13,7 @@ Music gear guides, notes and projects.
 
 The guide is written and formatted for children and teenagers with dyslexia and ADHD. See [SCOPE.md](SCOPE.md) for the scope of work and the format requirements.
 
+## Research and skill
+
+- [research/dyslexia-adhd-web-design.md](research/dyslexia-adhd-web-design.md) - research log on web design for dyslexia and ADHD, with sources and evidence strength.
+- `.claude/skills/dyslexia-adhd-guide-design/` - a Claude skill with the resulting rules. Claude sessions working in this repo load it automatically.

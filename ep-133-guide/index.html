@@ -6,45 +6,48 @@
 <title>K.O. II beat missions</title>
 <meta name="claude:search" content="A self-guided beginner guide to the teenage engineering EP-133 K.O. II sampler, written for a young first-time user. It is split into short missions with one button press per step, tick boxes that remember progress, a listen button on every step, a fix-it list and a cheat sheet. Large clear type on a calm grey and orange page. Also a user manual, tutorial, quick start.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* Layout idea: one narrow column, one mission on screen at a time, every step is its own card.
-   One typeface on purpose: Lexend is built for reading ease, weight does the hierarchy. */
+   Type follows the research log in the repo: plain upright sans (Verdana tested well and keeps I, l and 1 apart),
+   20px base, letter-spacing .08em with word-spacing .3em (kept at 3.5x or more), line-height 1.6, about 55 characters a line,
+   near-black on warm off-white, bold as the only emphasis. Magenta means "do this now". */
 :root{
-  --paper:#eceae4;      /* soft grey, not white: less glare */
-  --card:#f8f7f3;
-  --ink:#22252a;
-  --soft:#555b64;
-  --line:#cfccc3;
+  --paper:#faf6e8;      /* warm off-white: cream and peach tested fastest, blue-grey slowest */
+  --card:#fffdf6;
+  --ink:#1a1a1a;
+  --soft:#3d4148;       /* still dark: grey body text is not preferred by either group */
+  --line:#d9d0b4;
+  --now:#c4006a;        /* magenta: current step and keys to press */
   --key:#33373e;        /* button chips, like the K.O. II keys */
   --key-ink:#ffffff;
-  --accent:#c9460a;     /* K.O. II orange, darkened for text contrast */
+  --accent:#b53d06;     /* K.O. II orange, darkened for text contrast */
   --accent-bg:#ffe3d1;
   --done:#1f7a4d;
   --done-bg:#dcf0e4;
   --warn-bg:#fff1b8;
-  --font:"Lexend","Verdana","Trebuchet MS",sans-serif;
+  --font:Verdana,"Atkinson Hyperlegible","Open Sans",Arial,sans-serif;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
     --paper:#1d1f23;--card:#282b31;--ink:#eeece6;--soft:#b3b7be;--line:#454a53;
     --key:#e9e6df;--key-ink:#1d1f23;--accent:#ff8a4c;--accent-bg:#4a2a18;
-    --done:#6fd39c;--done-bg:#1d3a2b;--warn-bg:#4a4116;color-scheme:dark;
+    --done:#6fd39c;--done-bg:#1d3a2b;--warn-bg:#4a4116;--now:#ff5fb3;color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
   --paper:#1d1f23;--card:#282b31;--ink:#eeece6;--soft:#b3b7be;--line:#454a53;
   --key:#e9e6df;--key-ink:#1d1f23;--accent:#ff8a4c;--accent-bg:#4a2a18;
-  --done:#6fd39c;--done-bg:#1d3a2b;--warn-bg:#4a4116;color-scheme:dark;
+  --done:#6fd39c;--done-bg:#1d3a2b;--warn-bg:#4a4116;--now:#ff5fb3;color-scheme:dark;
 }
 *{box-sizing:border-box}
-html{font-size:19px}
-html[data-size="1"]{font-size:21px}
-html[data-size="2"]{font-size:24px}
+html{font-size:20px}
+html[data-size="1"]{font-size:22px}
+html[data-size="2"]{font-size:25px}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);
-  line-height:1.75;letter-spacing:.03em;word-spacing:.14em}
-.wrap{max-width:35rem;margin:0 auto;padding:1rem 1rem 4rem}
+  line-height:1.6;letter-spacing:.08em;word-spacing:.3em;hyphens:none;text-align:left}
+.wrap{max-width:60ch;margin:0 auto;padding:1rem 1rem 4rem}
 h1,h2,h3{line-height:1.25;text-wrap:balance;margin:0}
 h1{font-size:1.9rem;font-weight:700}
 h2{font-size:1.5rem;font-weight:700}
@@ -54,10 +57,12 @@ a{color:var(--accent);font-weight:600;text-decoration:none}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 
-.bar{display:flex;gap:.5rem;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:1.2rem}
+.bar{display:flex;gap:.5rem;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:1.2rem;
+  position:sticky;top:0;z-index:5;background:var(--paper);padding:.5rem 0}
+.nb{white-space:nowrap}
 .bar .brand{font-weight:700;color:var(--accent);text-decoration:none}
-.tools{display:flex;gap:.4rem}
-.tools button,.nav a,.nav button{background:var(--card);border:2px solid var(--line);border-radius:.6rem;
+.tools{display:flex;gap:.4rem;flex-wrap:wrap}
+.tools button,.tools a,.nav a,.nav button{background:var(--card);border:2px solid var(--line);border-radius:.6rem;
   padding:.35rem .8rem;font-weight:600;text-decoration:none;color:var(--ink)}
 .nav{display:flex;gap:.6rem;justify-content:space-between;flex-wrap:wrap;margin-top:2rem}
 .nav .next{background:var(--accent);border-color:var(--accent);color:#fff}
@@ -100,8 +105,8 @@ li.done .check{background:var(--done);border-color:var(--done);color:var(--paper
 li.done .check::before{content:"✓"}
 .say{border:2px solid var(--line);background:var(--paper);color:var(--ink);font-size:.85rem;font-weight:600;padding:.15rem .6rem;border-radius:1rem}
 .steps .txt small{display:block;color:var(--soft);font-size:.92rem}
-ol.steps>li.now{border-color:var(--accent);border-width:3px}
-ol.steps>li.now .check{border-color:var(--accent);color:var(--accent)}
+ol.steps>li.now{border-color:var(--now);border-width:3px}
+ol.steps>li.now .check{border-color:var(--now);color:var(--now)}
 
 .box{border-radius:.9rem;padding:.9rem 1rem;margin:1.2rem 0;background:var(--card);border:2px solid var(--line)}
 .box.win{background:var(--done-bg);border-color:var(--done)}
@@ -132,19 +137,22 @@ footer{margin-top:3rem;font-size:.9rem;color:var(--soft)}
 .view.complete .box.win{display:block}
 .resume{display:block;background:var(--accent);color:var(--card);border-radius:.9rem;padding:.8rem 1rem;margin:1rem 0;font-weight:700;font-size:1.1rem}
 .resume small{display:block;font-weight:500;font-size:.9rem}
-/* background colour choices: some readers find a tint easier */
-:root[data-tint]{--ink:#22252a;--soft:#555b64;--line:#cfccc3;--key:#33373e;--key-ink:#fff;--accent:#c9460a;
-  --accent-bg:#ffe3d1;--done:#1f7a4d;--done-bg:#dcf0e4;--warn-bg:#fff1b8;color-scheme:light}
-:root[data-tint="cream"]{--paper:#f5ecd2;--card:#fbf6e6;--line:#d8cca6}
-:root[data-tint="blue"]{--paper:#dde9f2;--card:#eef4f9;--line:#b9cbd9}
-:root[data-tint="green"]{--paper:#dfecd9;--card:#eff6ec;--line:#bccfb4}
-:root[data-tint] .nav .next{color:#fff!important}
+/* background colour choices. Tints are preference, not treatment: overlays showed no reading gain in trials. */
+:root[data-tint]{--ink:#1a1a1a;--soft:#3d4148;--line:#d9d0b4;--key:#33373e;--key-ink:#fff;--accent:#b53d06;
+  --accent-bg:#ffe3d1;--done:#1a6b43;--done-bg:#dcf0e4;--warn-bg:#fff1b8;--now:#c4006a;--paper:#faf6e8;--card:#fffdf6;color-scheme:light}
+:root[data-tint="peach"]{--paper:#edd1b0;--card:#f8e9d6;--line:#cfae86;--accent-bg:#fbe0c8}
+:root[data-tint="yellow"]{--paper:#fafac8;--card:#fdfde6;--line:#d6d69a}
+:root[data-tint="white"]{--paper:#ffffff;--card:#f6f6f6;--line:#c9c9c9}
+:root[data-tint="dark"]{--paper:#1d1f23;--card:#282b31;--ink:#eeece6;--soft:#c2c6cc;--line:#454a53;--key:#e9e6df;--key-ink:#1d1f23;
+  --accent:#ff8a4c;--accent-bg:#4a2a18;--done:#6fd39c;--done-bg:#1d3a2b;--warn-bg:#4a4116;--now:#ff5fb3;color-scheme:dark}
+:root[data-tint]:not([data-tint="dark"]) .nav .next{color:#fff!important}
 
 .fast{list-style:none;padding:0;margin:1rem 0 1.6rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:.6rem}
 .fast a{display:block;height:100%;background:var(--accent-bg);border:2px solid var(--accent);border-radius:.9rem;
   padding:.7rem .9rem;text-decoration:none;color:var(--ink);font-weight:600;line-height:1.35}
 .fast a small{display:block;font-weight:500;color:var(--soft);font-size:.9rem;margin-top:.2rem}
 figure.dev{margin:1rem 0;max-width:27rem}
+figure.dev svg text{letter-spacing:0;word-spacing:0}
 figure.dev svg{display:block;width:100%;height:auto;border-radius:.8rem}
 ol.steps>li>figure.dev{grid-column:1/-1;margin:.5rem 0 0;max-width:23rem}
 figure.dev .el{transition:opacity .25s}
@@ -164,6 +172,7 @@ figure.dev .ring.num .badge{display:block}
 figure.dev figcaption{display:flex;gap:.6rem;justify-content:space-between;align-items:center;flex-wrap:wrap;font-size:.9rem;color:var(--soft);margin-top:.3rem}
 
 @media print{
+  .bar{position:static}
   html{font-size:13pt}
   body{background:#fff}
   .view{display:block!important;break-before:page}
@@ -185,6 +194,7 @@ figure.dev figcaption{display:flex;gap:.6rem;justify-content:space-between;align
 <div class="bar">
   <a class="brand" href="#home">K.O. II beat missions</a>
   <div class="tools">
+    <a href="#stuck" class="stucklink">Stuck?</a>
     <button type="button" id="tint" aria-label="Change background colour">Colour</button>
     <button type="button" id="smaller" aria-label="Smaller text">A−</button>
     <button type="button" id="bigger" aria-label="Bigger text">A+</button>
@@ -214,8 +224,8 @@ figure.dev figcaption{display:flex;gap:.6rem;justify-content:space-between;align
     <ul>
       <li>Pick a mission. Each one takes 5 to 10 minutes.</li>
       <li>Do one step. Tap its number to tick it off.</li>
-      <li>The step with the orange edge is your next one.</li>
-      <li>The picture under it lights up the keys to press.</li>
+      <li>The step with the pink edge is your next one.</li>
+      <li>The picture under it lights up the keys to press. Tap <b>Show again</b> to replay it.</li>
       <li>Numbers mean the order matters. Press 1 first, then 2, then 3.</li>
       <li>Tap <b>Listen</b> to hear a step read out loud.</li>
       <li>Tap <b>Colour</b> at the top to change the background. Tap <b>A+</b> for bigger letters.</li>
@@ -725,7 +735,7 @@ figure.dev figcaption{display:flex;gap:.6rem;justify-content:space-between;align
 </section>
 
 <footer>
-  For parents: button presses were checked against teenage engineering's official EP-133 guide in December 2026 (system version 2.6). The full manual is at teenage.engineering/guides/ep-133. This guide is not made by teenage engineering. It is formatted for young readers with dyslexia and ADHD: clear spaced type, tinted backgrounds, one action per step, short sessions, read-aloud and saved progress.
+  For parents: button presses were checked against teenage engineering's official EP-133 guide in December 2026 (system version 2.6). The full manual is at teenage.engineering/guides/ep-133. This guide is not made by teenage engineering. It is formatted for young readers with dyslexia and ADHD, following published research: large plain type with wider letter and word spacing, short lines, one action per step, short sessions, read-aloud, saved progress, and key animations that stop by themselves within 5 seconds.
 </footer>
 </div>
 
@@ -738,13 +748,23 @@ figure.dev figcaption{display:flex;gap:.6rem;justify-content:space-between;align
   var root=document.documentElement;
   function applySize(){root.setAttribute('data-size',String(store.size||0));}
   applySize();
-  var TINTS=['','cream','blue','green'];
+  var TINTS=['','cream','peach','yellow','white','dark'];
   function applyTint(){var t=TINTS[store.tint||0];if(t)root.setAttribute('data-tint',t);else root.removeAttribute('data-tint');}
   applyTint();
   document.getElementById('tint').onclick=function(){store.tint=((store.tint||0)+1)%TINTS.length;applyTint();save();};
   document.getElementById('bigger').onclick=function(){store.size=Math.min(2,(store.size||0)+1);applySize();save();};
   document.getElementById('smaller').onclick=function(){store.size=Math.max(0,(store.size||0)-1);applySize();save();};
 
+  /* keep a full stop or comma on the same line as the key name before it */
+  [].forEach.call(document.querySelectorAll('kbd'),function(k){
+    var n=k.nextSibling;
+    if(n&&n.nodeType===3&&/^[.,!?:]/.test(n.textContent)){
+      var w=document.createElement('span');w.className='nb';
+      k.parentNode.insertBefore(w,k);w.appendChild(k);
+      w.appendChild(document.createTextNode(n.textContent.charAt(0)));
+      n.textContent=n.textContent.slice(1);
+    }
+  });
   var canSpeak=('speechSynthesis' in window)&&('SpeechSynthesisUtterance' in window);
   var views=[].slice.call(document.querySelectorAll('[data-view]'));
 
@@ -786,7 +806,7 @@ figure.dev figcaption{display:flex;gap:.6rem;justify-content:space-between;align
   var TOP={USB:1,POWER:1,OUTPUT:1,MIC:1,SPEAKER:1,SCREEN:1,INPUT:1,SYNC:1,MIDI:1};
   var KMAP={'−':'MINUS','+':'PLUS','ENTER':'pENTER','.':'pdot'};
   function device(){
-    var o=[],F='font-family="Lexend,Verdana,sans-serif"';
+    var o=[],F='font-family="Verdana,Arial,sans-serif"';
     function g(n){return '<g class="el" data-k="'+n+'">';}
     function ring(n,x,y,w,h,r){
       return '<g class="ring" data-k="'+n+'"><rect x="'+(x-4)+'" y="'+(y-4)+'" width="'+(w+8)+'" height="'+(h+8)+'" rx="'+(r||7)+'" fill="none" stroke="#e6007e" stroke-width="5"/>'+
@@ -870,7 +890,8 @@ figure.dev figcaption{display:flex;gap:.6rem;justify-content:space-between;align
       if(k.closest('small'))return;
       var t=k.textContent.trim(),n=KMAP[t]||(/^\d$/.test(t)?'p'+t:t);
       if(seen.indexOf(n)>=0)return;seen.push(n);
-      var before=k.previousSibling&&k.previousSibling.nodeType===3?k.previousSibling.textContent:'';
+      var el=k.parentNode.className==='nb'?k.parentNode:k;
+      var before=el.previousSibling&&el.previousSibling.nodeType===3?el.previousSibling.textContent:'';
       groups.push({keys:[n],hold:/hold\s*(pad\s*)?$/i.test(before)});
     });
     if(!ordered&&groups.length>1)return [{keys:seen,hold:false}];
@@ -903,7 +924,7 @@ figure.dev figcaption{display:flex;gap:.6rem;justify-content:space-between;align
     var hi=SHOW[v.id];if(!hi)return;
     var f=document.createElement('figure');f.className='dev';
     f.innerHTML=device()+'<figcaption><span></span><button type="button" class="say animbtn"></button></figcaption>';
-    f.querySelector('.animbtn').onclick=function(){store.anim=moving()?0:1;save();animate();};
+    f.querySelector('.animbtn').onclick=function(){animate();};
     var after=v.querySelector('.goal')||v.querySelector('h2');
     after.parentNode.insertBefore(f,after.nextSibling);
     setLit(f.querySelector('svg'),[{keys:hi}],1,false,true);
@@ -928,14 +949,19 @@ figure.dev figcaption{display:flex;gap:.6rem;justify-content:space-between;align
     f.hidden=false;li.appendChild(f);tog.hidden=reduce;
     var full=seq.some(function(g){return g.keys.some(function(k){return TOP[k];});});
     svg.setAttribute('viewBox',full?'0 0 360 488':'0 210 360 278');
-    tog.textContent=moving()?'Stop animation':'Play animation';
-    if(!moving()){setLit(svg,seq,seq.length,false,true);strip(cap,seq,0);return;}
-    var i=0;
+    tog.textContent='Show again';
+    function rest(){setLit(svg,seq,seq.length,false,true);strip(cap,seq,0);tog.hidden=reduce;}
+    if(reduce){rest();return;}
+    tog.hidden=true;
+    var i=0,t0=Date.now(),STEP=900,GAP=500,cycle=STEP*seq.length;
     (function tick(){
       i++;
-      if(i>seq.length){i=0;setLit(svg,seq,0);strip(cap,seq,0);timer=setTimeout(tick,600);return;}
+      if(i>seq.length){
+        if(Date.now()-t0+GAP+cycle>5000){rest();return;}
+        i=0;setLit(svg,seq,0);strip(cap,seq,0);timer=setTimeout(tick,GAP);return;
+      }
       setLit(svg,seq,i,true);strip(cap,seq,i);
-      timer=setTimeout(tick,i===seq.length?2000:1100);
+      timer=setTimeout(tick,STEP);
     })();
   }
 
