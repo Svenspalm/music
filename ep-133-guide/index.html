@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K.O. II beat missions</title>
+<meta name="claude:search" content="A self-guided beginner guide to the teenage engineering EP-133 K.O. II sampler, written for a young first-time user. It is split into short missions with one button press per step, tick boxes that remember progress, a listen button on every step, a fix-it list and a cheat sheet. Large clear type on a calm grey and orange page. Also a user manual, tutorial, quick start.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one narrow column, one mission on screen at a time, every step is its own card.
+   One typeface on purpose: Lexend is built for reading ease, weight does the hierarchy. */
+:root{
+  --paper:#eceae4;      /* soft grey, not white: less glare */
+  --card:#f8f7f3;
+  --ink:#22252a;
+  --soft:#555b64;
+  --line:#cfccc3;
+  --key:#33373e;        /* button chips, like the K.O. II keys */
+  --key-ink:#ffffff;
+  --accent:#c9460a;     /* K.O. II orange, darkened for text contrast */
+  --accent-bg:#ffe3d1;
+  --done:#1f7a4d;
+  --done-bg:#dcf0e4;
+  --warn-bg:#fff1b8;
+  --font:"Lexend","Verdana","Trebuchet MS",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#1d1f23;--card:#282b31;--ink:#eeece6;--soft:#b3b7be;--line:#454a53;
+    --key:#e9e6df;--key-ink:#1d1f23;--accent:#ff8a4c;--accent-bg:#4a2a18;
+    --done:#6fd39c;--done-bg:#1d3a2b;--warn-bg:#4a4116;color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#1d1f23;--card:#282b31;--ink:#eeece6;--soft:#b3b7be;--line:#454a53;
+  --key:#e9e6df;--key-ink:#1d1f23;--accent:#ff8a4c;--accent-bg:#4a2a18;
+  --done:#6fd39c;--done-bg:#1d3a2b;--warn-bg:#4a4116;color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{font-size:19px}
+html[data-size="1"]{font-size:21px}
+html[data-size="2"]{font-size:24px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);
+  line-height:1.75;letter-spacing:.03em;word-spacing:.14em}
+.wrap{max-width:35rem;margin:0 auto;padding:1rem 1rem 4rem}
+h1,h2,h3{line-height:1.25;text-wrap:balance;margin:0}
+h1{font-size:1.9rem;font-weight:700}
+h2{font-size:1.5rem;font-weight:700}
+h3{font-size:1.1rem;font-weight:600;margin-top:1.6rem}
+p{margin:.6rem 0}
+a{color:var(--accent);font-weight:600;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+.bar{display:flex;gap:.5rem;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:1.2rem}
+.bar .brand{font-weight:700;color:var(--accent);text-decoration:none}
+.tools{display:flex;gap:.4rem}
+.tools button,.nav a,.nav button{background:var(--card);border:2px solid var(--line);border-radius:.6rem;
+  padding:.35rem .8rem;font-weight:600;text-decoration:none;color:var(--ink)}
+.nav{display:flex;gap:.6rem;justify-content:space-between;flex-wrap:wrap;margin-top:2rem}
+.nav .next{background:var(--accent);border-color:var(--accent);color:#fff}
+:root[data-theme="dark"] .nav .next{color:#1d1f23}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .nav .next{color:#1d1f23}}
+
+kbd{display:inline-block;font-family:var(--font);font-weight:600;font-size:.82em;letter-spacing:.05em;
+  background:var(--key);color:var(--key-ink);border-radius:.4rem;padding:.05em .5em;margin:0 .1em;
+  white-space:nowrap;line-height:1.6}
+
+.view{display:none}
+.view.on{display:block}
+.tag{display:inline-block;font-size:.9rem;font-weight:600;color:var(--accent);background:var(--accent-bg);
+  border-radius:1rem;padding:.1rem .7rem;margin-bottom:.5rem}
+.goal{font-size:1.1rem;color:var(--soft);margin:.4rem 0 1.2rem}
+
+/* mission list */
+.missions{list-style:none;padding:0;margin:1.2rem 0;display:grid;gap:.7rem}
+.missions a{display:grid;grid-template-columns:3rem 1fr auto;gap:.8rem;align-items:center;
+  background:var(--card);border:2px solid var(--line);border-radius:.9rem;padding:.8rem 1rem;
+  text-decoration:none;color:var(--ink)}
+.missions a:hover{border-color:var(--accent)}
+.missions .n{width:3rem;height:3rem;border-radius:.6rem;background:var(--key);color:var(--key-ink);
+  display:grid;place-items:center;font-weight:700;font-size:1.2rem}
+.missions b{display:block;font-weight:600}
+.missions small{color:var(--soft);font-size:.9rem}
+.missions .count{font-size:.9rem;font-weight:600;color:var(--soft);font-variant-numeric:tabular-nums}
+.missions a.alldone{border-color:var(--done);background:var(--done-bg)}
+.missions a.alldone .count{color:var(--done)}
+
+/* steps */
+ol.steps{list-style:none;padding:0;margin:1rem 0;display:grid;gap:.6rem;counter-reset:s}
+ol.steps>li{counter-increment:s;display:grid;grid-template-columns:auto 1fr auto;gap:.8rem;align-items:start;
+  background:var(--card);border:2px solid var(--line);border-radius:.9rem;padding:.8rem .9rem}
+ol.steps>li.done{background:var(--done-bg);border-color:var(--done)}
+.check{width:2.4rem;height:2.4rem;border-radius:.6rem;border:2px solid var(--soft);background:var(--paper);
+  font-weight:700;display:grid;place-items:center;flex:none}
+.check::before{content:counter(s)}
+li.done .check{background:var(--done);border-color:var(--done);color:var(--paper)}
+li.done .check::before{content:"✓"}
+.say{border:2px solid var(--line);background:var(--paper);color:var(--ink);font-size:.85rem;font-weight:600;padding:.15rem .6rem;border-radius:1rem}
+.steps .txt small{display:block;color:var(--soft);font-size:.92rem}
+ol.steps>li.now{border-color:var(--accent);border-width:3px}
+ol.steps>li.now .check{border-color:var(--accent);color:var(--accent)}
+
+.box{border-radius:.9rem;padding:.9rem 1rem;margin:1.2rem 0;background:var(--card);border:2px solid var(--line)}
+.box.win{background:var(--done-bg);border-color:var(--done)}
+.box.warn{background:var(--warn-bg);border-color:var(--accent)}
+.box.try{background:var(--accent-bg);border-color:var(--accent)}
+.box h3{margin-top:0}
+.box ul{margin:.4rem 0;padding-left:1.2rem}
+
+.pads{display:grid;grid-template-columns:repeat(3,3.6rem);gap:.4rem;margin:1rem 0}
+.pads span{height:3.6rem;border-radius:.5rem;background:var(--key);color:var(--key-ink);display:grid;
+  place-items:center;font-weight:700}
+.pads span.e{font-size:.7rem}
+
+dl.list{margin:1rem 0;display:grid;gap:.6rem}
+dl.list div{background:var(--card);border:2px solid var(--line);border-radius:.9rem;padding:.7rem 1rem}
+dl.list dt{font-weight:600}
+dl.list dd{margin:.2rem 0 0;color:var(--soft)}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{text-align:left;padding:.5rem .6rem;border-bottom:2px solid var(--line);vertical-align:top}
+footer{margin-top:3rem;font-size:.9rem;color:var(--soft)}
+/* progress, resume, hidden reward */
+.prog{margin:.2rem 0 1rem}
+.prog .track{height:.7rem;border-radius:1rem;background:var(--line);overflow:hidden}
+.prog .fill{height:100%;width:0;background:var(--done);border-radius:1rem}
+.prog span{display:block;font-size:.9rem;font-weight:600;color:var(--soft);margin-bottom:.2rem}
+.view .box.win{display:none}
+.view.complete .box.win{display:block}
+.resume{display:block;background:var(--accent);color:var(--card);border-radius:.9rem;padding:.8rem 1rem;margin:1rem 0;font-weight:700;font-size:1.1rem}
+.resume small{display:block;font-weight:500;font-size:.9rem}
+/* background colour choices: some readers find a tint easier */
+:root[data-tint]{--ink:#22252a;--soft:#555b64;--line:#cfccc3;--key:#33373e;--key-ink:#fff;--accent:#c9460a;
+  --accent-bg:#ffe3d1;--done:#1f7a4d;--done-bg:#dcf0e4;--warn-bg:#fff1b8;color-scheme:light}
+:root[data-tint="cream"]{--paper:#f5ecd2;--card:#fbf6e6;--line:#d8cca6}
+:root[data-tint="blue"]{--paper:#dde9f2;--card:#eef4f9;--line:#b9cbd9}
+:root[data-tint="green"]{--paper:#dfecd9;--card:#eff6ec;--line:#bccfb4}
+:root[data-tint] .nav .next{color:#fff!important}
+
+.fast{list-style:none;padding:0;margin:1rem 0 1.6rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:.6rem}
+.fast a{display:block;height:100%;background:var(--accent-bg);border:2px solid var(--accent);border-radius:.9rem;
+  padding:.7rem .9rem;text-decoration:none;color:var(--ink);font-weight:600;line-height:1.35}
+.fast a small{display:block;font-weight:500;color:var(--soft);font-size:.9rem;margin-top:.2rem}
+figure.dev{margin:1rem 0;max-width:27rem}
+figure.dev svg{display:block;width:100%;height:auto;border-radius:.8rem}
+figure.dev figcaption{font-size:.9rem;color:var(--soft);margin-top:.3rem}
+
+@media print{
+  html{font-size:13pt}
+  body{background:#fff}
+  .view{display:block!important;break-before:page}
+  .view .box.win{display:block}
+  .prog,.resume{display:none!important}
+  #home{break-before:auto}
+  .bar .tools,.nav,.say{display:none!important}
+  ol.steps>li.now{border-width:2px;border-color:var(--line)}
+  figure.dev{max-width:11cm;break-inside:avoid}
+  ol.steps>li,.box,dl.list div,.missions a{break-inside:avoid;background:#fff}
+  .check{background:#fff}
+}
+@media (prefers-reduced-motion:no-preference){ol.steps>li{transition:background .2s}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="bar">
+  <a class="brand" href="#home">K.O. II beat missions</a>
+  <div class="tools">
+    <button type="button" id="tint" aria-label="Change background colour">Colour</button>
+    <button type="button" id="smaller" aria-label="Smaller text">A−</button>
+    <button type="button" id="bigger" aria-label="Bigger text">A+</button>
+  </div>
+</div>
+
+<!-- ================= HOME ================= -->
+<section class="view" id="home" data-view>
+  <h1>Make beats on your K.O. II</h1>
+  <p class="goal">Your EP-133 K.O. II is a sampler. It records sounds, puts them on pads, and lets you build beats.</p>
+
+  <h3>Fast tracks: get a result in 1 minute</h3>
+  <p>No reading. No waiting. Pick one and go.</p>
+  <ul class="fast">
+    <li><a href="#fast-jam">Hear a song and jam along<small>3 steps</small></a></li>
+    <li><a href="#fast-fx">Make it sound crazy<small>3 steps</small></a></li>
+    <li><a href="#fast-voice">Put my voice on a pad<small>5 steps</small></a></li>
+    <li><a href="#fast-beat">Record a beat right now<small>5 steps</small></a></li>
+    <li><a href="#fast-notes">Play a tune<small>3 steps</small></a></li>
+  </ul>
+
+  <h3>Missions: learn it properly</h3>
+  <a class="resume" id="resume" href="#mission-1">Start mission 1<small>Power up and button hunt</small></a>
+
+  <div class="box">
+    <h3>How this guide works</h3>
+    <ul>
+      <li>Pick a mission. Each one takes 5 to 10 minutes.</li>
+      <li>Do one step. Tap its number to tick it off.</li>
+      <li>The step with the orange edge is your next one.</li>
+      <li>Tap <b>Listen</b> to hear a step read out loud.</li>
+      <li>Tap <b>Colour</b> at the top to change the background. Tap <b>A+</b> for bigger letters.</li>
+      <li>Stop any time. Your ticks are saved.</li>
+      <li>Words like <kbd>PLAY</kbd> are buttons on your K.O. II.</li>
+      <li>You cannot break it by pressing buttons. Explore.</li>
+    </ul>
+  </div>
+
+  <ul class="missions">
+    <li><a href="#mission-1" data-m="mission-1"><span class="n">1</span><span><b>Power up and button hunt</b><small>5 min. Turn it on. Find the buttons.</small></span><span class="count"></span></a></li>
+    <li><a href="#mission-2" data-m="mission-2"><span class="n">2</span><span><b>Play the pads</b><small>5 min. Hear the built-in songs and sounds.</small></span><span class="count"></span></a></li>
+    <li><a href="#mission-3" data-m="mission-3"><span class="n">3</span><span><b>Pick your sounds</b><small>10 min. Choose a kick, a snare and a hi-hat.</small></span><span class="count"></span></a></li>
+    <li><a href="#mission-4" data-m="mission-4"><span class="n">4</span><span><b>Record your first beat</b><small>10 min. Make a drum loop.</small></span><span class="count"></span></a></li>
+    <li><a href="#mission-5" data-m="mission-5"><span class="n">5</span><span><b>Add a bass line</b><small>10 min. Play notes with the pads.</small></span><span class="count"></span></a></li>
+    <li><a href="#mission-6" data-m="mission-6"><span class="n">6</span><span><b>Sample your own sound</b><small>10 min. Record your voice, a clap, anything.</small></span><span class="count"></span></a></li>
+    <li><a href="#mission-7" data-m="mission-7"><span class="n">7</span><span><b>Effects</b><small>10 min. Echo, filter, and wild live tricks.</small></span><span class="count"></span></a></li>
+    <li><a href="#mission-8" data-m="mission-8"><span class="n">8</span><span><b>Turn your beat into a song</b><small>10 min. Make a second part and switch.</small></span><span class="count"></span></a></li>
+    <li><a href="#mission-9" data-m="mission-9"><span class="n">9</span><span><b>Bonus tricks</b><small>Fader powers, loop, chop, backup.</small></span><span class="count"></span></a></li>
+  </ul>
+
+  <ul class="missions">
+    <li><a href="#stuck"><span class="n">?</span><span><b>Stuck? Fix it here</b><small>No sound, weird fader, and more.</small></span><span></span></a></li>
+    <li><a href="#cheats"><span class="n">≡</span><span><b>Cheat sheet</b><small>All the button combos on one page.</small></span><span></span></a></li>
+    <li><a href="#words"><span class="n">Aa</span><span><b>Word list</b><small>What pad, group, pattern and scene mean.</small></span><span></span></a></li>
+  </ul>
+
+  <div class="box warn">
+    <h3>The one thing to never do</h3>
+    <p>Do not hold <kbd>SHIFT</kbd> and <kbd>ERASE</kbd> while you switch the power on. That wipes every song and every sound.</p>
+  </div>
+</section>
+
+<!-- ================= FAST TRACKS ================= -->
+<section class="view" id="fast-jam" data-view>
+  <span class="tag">Fast track · 1 minute</span>
+  <h2>Hear a song and jam along</h2>
+  <ol class="steps">
+    <li>Press <kbd>PLAY</kbd>. A song starts.</li>
+    <li>Tap the pads along with it.</li>
+    <li>Press <kbd>A</kbd>, <kbd>B</kbd>, <kbd>C</kbd> or <kbd>D</kbd> for other sounds. Keep tapping.</li>
+  </ol>
+  <div class="box try"><h3>More</h3><p>Another song: hold <kbd>MAIN</kbd> and press pad <kbd>2</kbd>, <kbd>3</kbd>, <kbd>4</kbd> or <kbd>5</kbd>. Stop with <kbd>PLAY</kbd>.</p></div>
+  <div class="nav"><a href="#home">All fast tracks</a><a class="next" href="#fast-fx">Next: make it sound crazy</a></div>
+</section>
+
+<section class="view" id="fast-fx" data-view>
+  <span class="tag">Fast track · 1 minute</span>
+  <h2>Make it sound crazy</h2>
+  <ol class="steps">
+    <li>Press <kbd>PLAY</kbd>. A song starts.</li>
+    <li>Hold <kbd>FX</kbd>. Keep holding.</li>
+    <li>Press any pad. Press harder. Try them all.</li>
+  </ol>
+  <div class="box try"><h3>More</h3><p>Press two pads at once. Want to know how effects work? That is <a href="#mission-7">mission 7</a>.</p></div>
+  <div class="nav"><a href="#home">All fast tracks</a><a class="next" href="#fast-voice">Next: my voice on a pad</a></div>
+</section>
+
+<section class="view" id="fast-voice" data-view>
+  <span class="tag">Fast track · 1 minute</span>
+  <h2>Put my voice on a pad</h2>
+  <ol class="steps">
+    <li>Press <kbd>D</kbd>.</li>
+    <li>Press <kbd>SAMPLE</kbd>. The pads blink.</li>
+    <li>Hold a blinking pad and say something. Let go.</li>
+    <li>Tap the pad. That is you!</li>
+    <li>Press <kbd>MAIN</kbd>.</li>
+  </ol>
+  <div class="box try"><h3>More</h3><p>No sound recorded? Press <kbd>−</kbd> or <kbd>+</kbd> after step 2 until the screen shows the mic. The full version is <a href="#mission-6">mission 6</a>.</p></div>
+  <div class="nav"><a href="#home">All fast tracks</a><a class="next" href="#fast-beat">Next: record a beat</a></div>
+</section>
+
+<section class="view" id="fast-beat" data-view>
+  <span class="tag">Fast track · 1 minute</span>
+  <h2>Record a beat right now</h2>
+  <ol class="steps">
+    <li>Hold <kbd>MAIN</kbd> and press pad <kbd>1</kbd>. Then press <kbd>A</kbd>.</li>
+    <li>Tap <kbd>RECORD</kbd>. Then tap <kbd>PLAY</kbd>.</li>
+    <li>Wait for 4 clicks.</li>
+    <li>Tap pads. Your hits get added to the song and loop.</li>
+    <li>Press <kbd>PLAY</kbd> to stop.</li>
+  </ol>
+  <div class="box try"><h3>More</h3><p>Do not like what you added? Hold <kbd>SHIFT</kbd> and press <kbd>B</kbd>. That is undo. To build a beat from nothing, do <a href="#mission-3">mission 3</a> and <a href="#mission-4">mission 4</a>.</p></div>
+  <div class="nav"><a href="#home">All fast tracks</a><a class="next" href="#fast-notes">Next: play a tune</a></div>
+</section>
+
+<section class="view" id="fast-notes" data-view>
+  <span class="tag">Fast track · 1 minute</span>
+  <h2>Play a tune</h2>
+  <ol class="steps">
+    <li>Tap a pad with a sound you like.</li>
+    <li>Press <kbd>KEYS</kbd>.</li>
+    <li>Tap the pads. Same sound, 12 different notes.</li>
+  </ol>
+  <div class="box try"><h3>More</h3><p>Press <kbd>MAIN</kbd> to go back to normal. Bass lines are in <a href="#mission-5">mission 5</a>.</p></div>
+  <div class="nav"><a href="#home">All fast tracks</a><a class="next" href="#mission-1">Start mission 1</a></div>
+</section>
+
+<!-- ================= MISSION 1 ================= -->
+<section class="view" id="mission-1" data-view>
+  <span class="tag">Mission 1 · 5 minutes</span>
+  <h2>Power up and button hunt</h2>
+  <p class="goal">Goal: turn it on and find every button.</p>
+
+  <h3>Turn it on</h3>
+  <ol class="steps">
+    <li>Give it power. Plug a USB-C cable into the top edge. <small>Or lift the top lid and put in 4 AAA batteries.</small></li>
+    <li>Find the orange power switch. It is on the top edge, on the right. Slide it. The screen lights up.</li>
+    <li>Turn the knob marked VOLUME. It is on the left, under the screen. Set it to the middle.</li>
+    <li>Want headphones? Plug them into the socket marked OUTPUT. It is on the top edge, on the left.</li>
+    <li>Press any of the 12 big pads. You should hear a sound.</li>
+  </ol>
+
+  <h3>Button hunt</h3>
+  <p>Find each one on your K.O. II. Tick it when you spot it.</p>
+  <ol class="steps">
+    <li>The 12 pads. They look like a calculator. <small>You play sounds with them. You also type numbers with them.</small></li>
+    <li><kbd>A</kbd> <kbd>B</kbd> <kbd>C</kbd> <kbd>D</kbd> <small>Four groups. Each group has its own 12 sounds.</small></li>
+    <li><kbd>PLAY</kbd> and <kbd>RECORD</kbd> <small>Start, stop and record your beat.</small></li>
+    <li><kbd>−</kbd> and <kbd>+</kbd> <small>Go down or up. You will use these a lot.</small></li>
+    <li><kbd>MAIN</kbd> <small>The home button. Lost? Press MAIN.</small></li>
+    <li><kbd>SOUND</kbd> <kbd>TEMPO</kbd> <kbd>KEYS</kbd> <kbd>FADER</kbd></li>
+    <li><kbd>SAMPLE</kbd> <kbd>TIMING</kbd> <kbd>FX</kbd> <kbd>ERASE</kbd></li>
+    <li><kbd>SHIFT</kbd> <small>Hold it to get a button's second job.</small></li>
+    <li>Knob X is orange. Knob Y is black. <small>They change different things on different pages.</small></li>
+    <li>The slider on the left. It is called the fader.</li>
+  </ol>
+
+
+  <div class="box win"><h3>Mission done</h3><p>You know where everything is. Remember: <kbd>MAIN</kbd> always takes you home.</p></div>
+  <div class="nav"><a href="#home">All missions</a><a class="next" href="#mission-2">Next: play the pads</a></div>
+</section>
+
+<!-- ================= MISSION 2 ================= -->
+<section class="view" id="mission-2" data-view>
+  <span class="tag">Mission 2 · 5 minutes</span>
+  <h2>Play the pads</h2>
+  <p class="goal">Goal: hear what your K.O. II can do.</p>
+  <ol class="steps">
+    <li>Press <kbd>MAIN</kbd>.</li>
+    <li>Press <kbd>A</kbd>. Now tap some pads. <small>Tap soft. Tap hard. Tap fast.</small></li>
+    <li>Press <kbd>B</kbd>. Tap the pads again. New sounds!</li>
+    <li>Try <kbd>C</kbd> and <kbd>D</kbd> too.</li>
+    <li>Press <kbd>PLAY</kbd>. A built-in song starts.</li>
+    <li>Play pads on top of the song.</li>
+    <li>Press <kbd>PLAY</kbd> again to stop.</li>
+    <li>Hear a different song. Hold <kbd>MAIN</kbd> and press pad <kbd>2</kbd>. Then press <kbd>PLAY</kbd>. <small>Each number is a project. A project is one song.</small></li>
+  </ol>
+  <div class="box">
+    <h3>Good to know</h3>
+    <p>There are 9 projects. Projects 1 to 5 have songs in them. Projects 6 to 9 are empty. They are for you.</p>
+  </div>
+  <div class="box win"><h3>Mission done</h3><p>You can switch groups and projects. Next you choose your own sounds.</p></div>
+  <div class="nav"><a href="#mission-1">Back</a><a class="next" href="#mission-3">Next: pick your sounds</a></div>
+</section>
+
+<!-- ================= MISSION 3 ================= -->
+<section class="view" id="mission-3" data-view>
+  <span class="tag">Mission 3 · 10 minutes</span>
+  <h2>Pick your sounds</h2>
+  <p class="goal">Goal: put a kick, a snare and a hi-hat on three pads.</p>
+
+  <div class="box">
+    <h3>The sound library</h3>
+    <p>Every sound has a number.</p>
+    <div class="tablewrap"><table>
+      <tr><th>Numbers</th><th>Sounds</th></tr>
+      <tr><td>1 to 99</td><td>Kicks (the low boom)</td></tr>
+      <tr><td>100 to 199</td><td>Snares (the crack)</td></tr>
+      <tr><td>200 to 299</td><td>Hi-hats (the tick)</td></tr>
+      <tr><td>300 to 399</td><td>Other drums and percussion</td></tr>
+      <tr><td>400 to 499</td><td>Bass</td></tr>
+      <tr><td>500 to 599</td><td>Melody sounds</td></tr>
+    </table></div>
+  </div>
+
+  <ol class="steps">
+    <li>Go to an empty project. Hold <kbd>MAIN</kbd> and press pad <kbd>9</kbd>. <small>Now the built-in songs stay safe.</small></li>
+    <li>Press <kbd>SOUND</kbd>.</li>
+    <li>Press <kbd>A</kbd>. Then press pad <kbd>1</kbd>.</li>
+    <li>Press <kbd>+</kbd> or <kbd>−</kbd> to try sounds. Stop on a kick you like. <small>Kicks are numbers 1 to 99.</small></li>
+    <li>Press pad <kbd>2</kbd>. Now find a snare. <small>Snares start at 100. Hold <kbd>SHIFT</kbd> and press <kbd>+</kbd> to jump 10 at a time.</small></li>
+    <li>Press pad <kbd>3</kbd>. Find a hi-hat. <small>Hi-hats start at 200.</small></li>
+    <li>Press <kbd>MAIN</kbd>. Tap pads 1, 2 and 3. That is your drum kit.</li>
+  </ol>
+
+  <div class="box try">
+    <h3>Faster way</h3>
+    <p>Hold <kbd>SOUND</kbd> and type the number on the pads. For example 1, 0, 0. If nothing changes, press <kbd>ENTER</kbd> as well.</p>
+  </div>
+  <div class="box win"><h3>Mission done</h3><p>You built your own drum kit. Time to record it.</p></div>
+  <div class="nav"><a href="#mission-2">Back</a><a class="next" href="#mission-4">Next: first beat</a></div>
+</section>
+
+<!-- ================= MISSION 4 ================= -->
+<section class="view" id="mission-4" data-view>
+  <span class="tag">Mission 4 · 10 minutes</span>
+  <h2>Record your first beat</h2>
+  <p class="goal">Goal: a drum loop that plays by itself.</p>
+
+  <h3>Set the speed</h3>
+  <ol class="steps">
+    <li>Press <kbd>TEMPO</kbd>.</li>
+    <li>Turn knob X until the screen says 90. <small>That is 90 beats per minute. A relaxed speed.</small></li>
+    <li>Press <kbd>MAIN</kbd>. Then press <kbd>A</kbd>.</li>
+  </ol>
+
+  <h3>Record</h3>
+  <ol class="steps">
+    <li>Tap <kbd>RECORD</kbd>. Then tap <kbd>PLAY</kbd>.</li>
+    <li>You hear 4 clicks. Wait for them. <small>Count along: 1, 2, 3, 4.</small></li>
+    <li>Now tap the kick on pad <kbd>1</kbd>. Tap it on each click.</li>
+    <li>Your kicks come back around. It is looping!</li>
+    <li>Add the snare on pad <kbd>2</kbd>. Try it on click 2 and click 4.</li>
+    <li>Add the hi-hat on pad <kbd>3</kbd>. Tap it fast.</li>
+    <li>Press <kbd>PLAY</kbd> to stop.</li>
+    <li>Press <kbd>PLAY</kbd> again. Listen to your beat.</li>
+  </ol>
+
+  <div class="box">
+    <h3>Made a mistake? Easy.</h3>
+    <ul>
+      <li>Undo the last thing: hold <kbd>SHIFT</kbd> and press <kbd>B</kbd>.</li>
+      <li>Wipe one pad's notes: stop the beat. Hold <kbd>ERASE</kbd> and that pad until the screen blinks TRK.</li>
+      <li>Wipe the whole beat: hold <kbd>ERASE</kbd> and <kbd>A</kbd> until the screen blinks PTN.</li>
+      <li>Notes sound off the beat: press <kbd>TIMING</kbd>, then press <kbd>−</kbd>. Now notes snap to the beat. Press <kbd>MAIN</kbd>.</li>
+    </ul>
+  </div>
+
+  <div class="box try">
+    <h3>Try this</h3>
+    <ul>
+      <li>Add more while it plays. Hold <kbd>RECORD</kbd> and tap pads.</li>
+      <li>Make the loop longer. Hold <kbd>RECORD</kbd> and press <kbd>+</kbd>.</li>
+      <li>Change the speed while it plays. Press <kbd>TEMPO</kbd> and turn knob X.</li>
+    </ul>
+  </div>
+  <div class="box win"><h3>Mission done</h3><p>You made a beat. That loop is called a pattern.</p></div>
+  <div class="nav"><a href="#mission-3">Back</a><a class="next" href="#mission-5">Next: bass line</a></div>
+</section>
+
+<!-- ================= MISSION 5 ================= -->
+<section class="view" id="mission-5" data-view>
+  <span class="tag">Mission 5 · 10 minutes</span>
+  <h2>Add a bass line</h2>
+  <p class="goal">Goal: play notes on top of your drums.</p>
+  <ol class="steps">
+    <li>Press <kbd>SOUND</kbd>. Press <kbd>B</kbd>. Press pad <kbd>1</kbd>.</li>
+    <li>Find a bass sound. <small>Bass is numbers 400 to 499. Hold <kbd>SHIFT</kbd> and press <kbd>+</kbd> to jump 10 at a time.</small></li>
+    <li>Press <kbd>KEYS</kbd>.</li>
+    <li>Tap different pads. Same sound, different notes. <small>The pads are now like a small piano.</small></li>
+    <li>Press <kbd>PLAY</kbd>. Your drums start. Jam along with the bass.</li>
+    <li>Found a part you like? Hold <kbd>RECORD</kbd> and play it. Let go when you are done.</li>
+    <li>Press <kbd>PLAY</kbd> to stop. Press <kbd>MAIN</kbd> to go home.</li>
+  </ol>
+  <div class="box try">
+    <h3>Try this</h3>
+    <ul>
+      <li>Too low or too high? Hold <kbd>KEYS</kbd> and press <kbd>−</kbd> or <kbd>+</kbd>.</li>
+      <li>Do the same in group <kbd>C</kbd> with a melody sound. Numbers 500 to 599.</li>
+    </ul>
+  </div>
+  <div class="box win"><h3>Mission done</h3><p>Drums in A. Bass in B. They play together.</p></div>
+  <div class="nav"><a href="#mission-4">Back</a><a class="next" href="#mission-6">Next: sample a sound</a></div>
+</section>
+
+<!-- ================= MISSION 6 ================= -->
+<section class="view" id="mission-6" data-view>
+  <span class="tag">Mission 6 · 10 minutes</span>
+  <h2>Sample your own sound</h2>
+  <p class="goal">Goal: record a sound with the built-in microphone and play it on a pad.</p>
+  <ol class="steps">
+    <li>Press <kbd>D</kbd>. <small>Your new sound will live in group D.</small></li>
+    <li>Press <kbd>SAMPLE</kbd>. The pads blink.</li>
+    <li>Press <kbd>−</kbd> or <kbd>+</kbd> until the screen shows the mic.</li>
+    <li>Get your sound ready. A clap. Your voice. A pen on a cup.</li>
+    <li>Hold down a blinking pad. Make the sound. Let go.</li>
+    <li>Tap the pad. You hear your sound!</li>
+    <li>Not happy? Press <kbd>SAMPLE</kbd> and do it again.</li>
+    <li>Press <kbd>MAIN</kbd>. It saves by itself.</li>
+  </ol>
+
+  <div class="box">
+    <h3>Too quiet or too loud?</h3>
+    <p>While the pads blink, turn knob X. That sets how loud it records.</p>
+  </div>
+
+  <h3>Cut off the silence</h3>
+  <ol class="steps">
+    <li>Hold <kbd>SHIFT</kbd> and press <kbd>SOUND</kbd>. Then tap your pad.</li>
+    <li>Press <kbd>+</kbd> once to reach the trim page.</li>
+    <li>Turn knob X. It moves where the sound starts.</li>
+    <li>Turn knob Y. It changes how long the sound is.</li>
+    <li>Press <kbd>MAIN</kbd> when it sounds tight.</li>
+  </ol>
+
+  <div class="box try">
+    <h3>Try this</h3>
+    <ul>
+      <li>Record 4 sounds from your room. Make a beat with only those.</li>
+      <li>Press <kbd>KEYS</kbd> and play your voice as notes.</li>
+      <li>In <kbd>SOUND</kbd>, knob Y changes the pitch. Make your voice deep or squeaky.</li>
+    </ul>
+  </div>
+  <div class="box win"><h3>Mission done</h3><p>This is what a sampler is for. Any sound can be an instrument.</p></div>
+  <div class="nav"><a href="#mission-5">Back</a><a class="next" href="#mission-7">Next: effects</a></div>
+</section>
+
+<!-- ================= MISSION 7 ================= -->
+<section class="view" id="mission-7" data-view>
+  <span class="tag">Mission 7 · 10 minutes</span>
+  <h2>Effects</h2>
+  <p class="goal">Goal: change how your beat sounds while it plays.</p>
+
+  <h3>The main effect</h3>
+  <ol class="steps">
+    <li>Press <kbd>PLAY</kbd> so your beat runs.</li>
+    <li>Press <kbd>FX</kbd>.</li>
+    <li>Press <kbd>+</kbd> or <kbd>−</kbd> to pick an effect. Start with delay. <small>Delay is an echo.</small></li>
+    <li>Press <kbd>A</kbd>. Slowly push the fader up. <small>The fader sets how much effect group A gets.</small></li>
+    <li>Turn knob X and knob Y. Listen to what changes.</li>
+    <li>Try the other effects with <kbd>+</kbd>.</li>
+    <li>Press <kbd>MAIN</kbd> to go home.</li>
+  </ol>
+
+  <div class="box">
+    <h3>The 6 effects</h3>
+    <div class="tablewrap"><table>
+      <tr><th>Effect</th><th>What it does</th></tr>
+      <tr><td>Delay</td><td>Echo</td></tr>
+      <tr><td>Reverb</td><td>Sounds like a big room</td></tr>
+      <tr><td>Distortion</td><td>Rough and crunchy</td></tr>
+      <tr><td>Chorus</td><td>Wide and wobbly</td></tr>
+      <tr><td>Filter</td><td>Muffled or thin</td></tr>
+      <tr><td>Compressor</td><td>Louder and punchier</td></tr>
+    </table></div>
+  </div>
+
+  <h3>Punch-in effects</h3>
+  <p>These are live tricks. They only last while you press.</p>
+  <ol class="steps">
+    <li>Press <kbd>PLAY</kbd>.</li>
+    <li>Hold <kbd>FX</kbd>. Keep holding.</li>
+    <li>Press a pad. The beat does something wild.</li>
+    <li>Press harder. The effect gets stronger.</li>
+    <li>Try all 12 pads. Find your 3 favourites.</li>
+    <li>Press two pads at once.</li>
+  </ol>
+  <div class="box try">
+    <h3>What to listen for</h3>
+    <p>Each pad is a different trick. Listen for the beat repeating, a tape slowing down, a stutter, a filter sweep, and everything dropping lower.</p>
+  </div>
+  <div class="box win"><h3>Mission done</h3><p>You can perform your beat like a DJ.</p></div>
+  <div class="nav"><a href="#mission-6">Back</a><a class="next" href="#mission-8">Next: make a song</a></div>
+</section>
+
+<!-- ================= MISSION 8 ================= -->
+<section class="view" id="mission-8" data-view>
+  <span class="tag">Mission 8 · 10 minutes</span>
+  <h2>Turn your beat into a song</h2>
+  <p class="goal">Goal: make a second part and switch between the two.</p>
+
+  <div class="box">
+    <h3>The idea</h3>
+    <p>A scene is a snapshot of your whole beat. Scene 1 can be the verse. Scene 2 can be the chorus.</p>
+  </div>
+
+  <ol class="steps">
+    <li>Press <kbd>MAIN</kbd>. Press <kbd>PLAY</kbd> and check your beat sounds good.</li>
+    <li>Hold <kbd>SHIFT</kbd> and press <kbd>MAIN</kbd>. <small>This is called commit. It saves scene 1 and gives you a copy as scene 2.</small></li>
+    <li>You are now in scene 2. Change something. <small>Idea: hold <kbd>ERASE</kbd> and tap the hi-hat pad while it plays. The hi-hats vanish.</small></li>
+    <li>Add something new. Hold <kbd>RECORD</kbd> and tap a pad.</li>
+    <li>Go back to scene 1. Hold <kbd>MAIN</kbd> and press <kbd>−</kbd>.</li>
+    <li>Go to scene 2. Hold <kbd>MAIN</kbd> and press <kbd>+</kbd>.</li>
+    <li>Switch between them while the beat plays. That is a song!</li>
+  </ol>
+
+  <div class="box try">
+    <h3>Try this</h3>
+    <ul>
+      <li>Make a scene 3 with only drums. Use it as a break.</li>
+      <li>Song mode plays your scenes in order for you. Hold <kbd>MAIN</kbd> and press <kbd>ENTER</kbd> to open it. Hold <kbd>SHIFT</kbd> and press <kbd>A</kbd> to add a step. Press <kbd>MAIN</kbd> to leave.</li>
+    </ul>
+  </div>
+  <div class="box win"><h3>Mission done</h3><p>You went from zero to a full song. Show someone.</p></div>
+  <div class="nav"><a href="#mission-7">Back</a><a class="next" href="#mission-9">Next: bonus tricks</a></div>
+</section>
+
+<!-- ================= MISSION 9 ================= -->
+<section class="view" id="mission-9" data-view>
+  <span class="tag">Mission 9 · pick any</span>
+  <h2>Bonus tricks</h2>
+  <p class="goal">Short extras. Do them in any order.</p>
+
+  <h3>Fader powers</h3>
+  <p>The fader can control many things. Look for the tiny labels above the pads.</p>
+  <ol class="steps">
+    <li>Press <kbd>PLAY</kbd>. Press <kbd>A</kbd>.</li>
+    <li>Hold <kbd>FADER</kbd> and press pad <kbd>4</kbd>. <small>The tiny label above it says LPF.</small></li>
+    <li>Move the fader. The drums go muffled and bright.</li>
+    <li>Go back to normal. Hold <kbd>FADER</kbd> and press pad <kbd>7</kbd>. <small>Its label says LEVEL. That is volume.</small></li>
+  </ol>
+
+  <h3>Loop a tiny piece</h3>
+  <ol class="steps">
+    <li>Press <kbd>PLAY</kbd>.</li>
+    <li>Hold <kbd>SHIFT</kbd> and hold <kbd>TEMPO</kbd>. Let go after a moment. <small>That piece of the beat now repeats.</small></li>
+    <li>Turn knob Y to make the piece shorter or longer.</li>
+    <li>Press <kbd>TEMPO</kbd> to stop the loop.</li>
+  </ol>
+
+  <h3>Chop a long sample into pieces</h3>
+  <ol class="steps">
+    <li>Sample something long. A few seconds of a song or of you talking.</li>
+    <li>Tap that pad. Then hold <kbd>SHIFT</kbd> and press <kbd>SAMPLE</kbd>.</li>
+    <li>Press <kbd>C</kbd>. The pieces land on the pads of group C. <small>Careful: this replaces the sounds that were in group C.</small></li>
+    <li>Tap the pads. Each pad plays one piece.</li>
+  </ol>
+
+  <h3>Back up your songs</h3>
+  <p>Ask an adult to help the first time.</p>
+  <ol class="steps">
+    <li>Plug the K.O. II into a computer with a USB-C cable.</li>
+    <li>Open Chrome or Edge. Go to teenage.engineering/apps/ep-sample-tool</li>
+    <li>Click allow when it asks about MIDI.</li>
+    <li>Use backup to save your projects. You can also drag in new sounds.</li>
+  </ol>
+  <div class="nav"><a href="#mission-8">Back</a><a class="next" href="#home">All missions</a></div>
+</section>
+
+<!-- ================= STUCK ================= -->
+<section class="view" id="stuck" data-view>
+  <span class="tag">Fix it</span>
+  <h2>Stuck? Fix it here</h2>
+  <p class="goal">First try this: press <kbd>MAIN</kbd>. It takes you home.</p>
+  <dl class="list">
+    <div><dt>No sound at all</dt><dd>Turn the VOLUME knob up. Check the headphones are pushed all the way in.</dd></div>
+    <div><dt>One group is silent or quiet</dt><dd>Press that group button. Push the fader up. Still odd? Hold <kbd>SHIFT</kbd> and press <kbd>FADER</kbd> to reset it.</dd></div>
+    <div><dt>A pad makes no sound</dt><dd>It has no sound on it yet. Press <kbd>SOUND</kbd>, tap the pad, then press <kbd>+</kbd>. See mission 3.</dd></div>
+    <div><dt>The fader changes the sound in a weird way</dt><dd>It is set to a different job. Hold <kbd>FADER</kbd> and press pad <kbd>7</kbd>. Its label says LEVEL.</dd></div>
+    <div><dt>The pads play notes, not drums</dt><dd>You are in keys mode. Press <kbd>MAIN</kbd>.</dd></div>
+    <div><dt>I made a mistake</dt><dd>Hold <kbd>SHIFT</kbd> and press <kbd>B</kbd>. That is undo.</dd></div>
+    <div><dt>I cannot hear the click</dt><dd>The click only plays while you record. Press <kbd>TEMPO</kbd> and turn knob Y up to make it louder.</dd></div>
+    <div><dt>I cannot hear the effect</dt><dd>Press <kbd>FX</kbd>. Press the group button. Push the fader up.</dd></div>
+    <div><dt>My notes sound off the beat</dt><dd>Press <kbd>TIMING</kbd>, then <kbd>−</kbd>. New notes will snap to the beat.</dd></div>
+    <div><dt>My changes are gone after I switched it off</dt><dd>You held <kbd>MAIN</kbd> while switching on. That is lock mode. Switch off. Switch on again without touching any button.</dd></div>
+    <div><dt>The screen shows E and a number</dt><dd>That is an error code. Stop and ask an adult. Do not press more buttons.</dd></div>
+    <div><dt>It says the memory is low</dt><dd>You have many long samples. Ask an adult to back up and delete some with the sample tool.</dd></div>
+  </dl>
+  <div class="nav"><a href="#home">All missions</a></div>
+</section>
+
+<!-- ================= CHEATS ================= -->
+<section class="view" id="cheats" data-view>
+  <span class="tag">Cheat sheet</span>
+  <h2>All the button combos</h2>
+  <p class="goal">Hold the first button. Then press the second.</p>
+  <div class="tablewrap"><table>
+    <tr><th>I want to</th><th>Press</th></tr>
+    <tr><td>Go home</td><td><kbd>MAIN</kbd></td></tr>
+    <tr><td>Start or stop</td><td><kbd>PLAY</kbd></td></tr>
+    <tr><td>Record with count-in</td><td><kbd>RECORD</kbd> then <kbd>PLAY</kbd></td></tr>
+    <tr><td>Add notes while playing</td><td>Hold <kbd>RECORD</kbd> + tap pads</td></tr>
+    <tr><td>Undo</td><td><kbd>SHIFT</kbd> + <kbd>B</kbd></td></tr>
+    <tr><td>Erase one pad's notes</td><td>Hold <kbd>ERASE</kbd> + the pad</td></tr>
+    <tr><td>Erase the pattern</td><td>Hold <kbd>ERASE</kbd> + group button</td></tr>
+    <tr><td>Change project</td><td>Hold <kbd>MAIN</kbd> + pad 1 to 9</td></tr>
+    <tr><td>Change scene</td><td>Hold <kbd>MAIN</kbd> + <kbd>−</kbd> or <kbd>+</kbd></td></tr>
+    <tr><td>Save scene and make a copy</td><td><kbd>SHIFT</kbd> + <kbd>MAIN</kbd></td></tr>
+    <tr><td>Pick a sound</td><td><kbd>SOUND</kbd>, tap pad, <kbd>−</kbd> or <kbd>+</kbd></td></tr>
+    <tr><td>Jump 10 sounds</td><td><kbd>SHIFT</kbd> + <kbd>−</kbd> or <kbd>+</kbd></td></tr>
+    <tr><td>Change speed</td><td><kbd>TEMPO</kbd>, turn knob X</td></tr>
+    <tr><td>Make the loop longer</td><td>Hold <kbd>RECORD</kbd> + <kbd>+</kbd></td></tr>
+    <tr><td>Play notes with one sound</td><td>Tap pad, then <kbd>KEYS</kbd></td></tr>
+    <tr><td>Record a sound</td><td><kbd>SAMPLE</kbd>, hold a pad</td></tr>
+    <tr><td>Edit a sound</td><td><kbd>SHIFT</kbd> + <kbd>SOUND</kbd>, tap pad</td></tr>
+    <tr><td>Pick an effect</td><td><kbd>FX</kbd>, then <kbd>−</kbd> or <kbd>+</kbd></td></tr>
+    <tr><td>Punch-in effect</td><td>Hold <kbd>FX</kbd> + tap pads</td></tr>
+    <tr><td>Change the fader's job</td><td>Hold <kbd>FADER</kbd> + a pad</td></tr>
+    <tr><td>Reset the fader</td><td><kbd>SHIFT</kbd> + <kbd>FADER</kbd></td></tr>
+    <tr><td>Loop a tiny piece</td><td><kbd>SHIFT</kbd> + <kbd>TEMPO</kbd></td></tr>
+    <tr><td>Copy and paste</td><td><kbd>SHIFT</kbd> + <kbd>C</kbd>, then <kbd>SHIFT</kbd> + <kbd>D</kbd></td></tr>
+    <tr><td>New empty pattern</td><td><kbd>SHIFT</kbd> + <kbd>A</kbd></td></tr>
+  </table></div>
+  <div class="nav"><a href="#home">All missions</a></div>
+</section>
+
+<!-- ================= WORDS ================= -->
+<section class="view" id="words" data-view>
+  <span class="tag">Word list</span>
+  <h2>What the words mean</h2>
+  <dl class="list">
+    <div><dt>Sample</dt><dd>A recorded sound. A drum hit, a voice, anything.</dd></div>
+    <div><dt>Pad</dt><dd>One of the 12 big buttons. Each pad plays one sound.</dd></div>
+    <div><dt>Group</dt><dd>A set of 12 pads. There are four: A, B, C and D. Tip: drums in A, bass in B, melody in C, your own samples in D.</dd></div>
+    <div><dt>Pattern</dt><dd>A short loop you recorded in one group.</dd></div>
+    <div><dt>Scene</dt><dd>The patterns of all four groups playing together. Like one part of a song.</dd></div>
+    <div><dt>Project</dt><dd>One whole song. You have 9.</dd></div>
+    <div><dt>Tempo</dt><dd>How fast the beat is. Measured in BPM. That means beats per minute.</dd></div>
+    <div><dt>Bar</dt><dd>A count of 4 beats. Your first loop is 1 bar long.</dd></div>
+    <div><dt>Kick, snare, hi-hat</dt><dd>The three main drum sounds. Boom, crack, tick.</dd></div>
+    <div><dt>FX</dt><dd>Short for effects. They change how things sound.</dd></div>
+    <div><dt>Fader</dt><dd>The slider. It usually controls volume.</dd></div>
+    <div><dt>Commit</dt><dd>Save this scene and start a copy of it.</dd></div>
+  </dl>
+  <div class="nav"><a href="#home">All missions</a></div>
+</section>
+
+<footer>
+  For parents: button presses were checked against teenage engineering's official EP-133 guide in December 2026 (system version 2.6). The full manual is at teenage.engineering/guides/ep-133. This guide is not made by teenage engineering. It is formatted for young readers with dyslexia and ADHD: clear spaced type, tinted backgrounds, one action per step, short sessions, read-aloud and saved progress.
+</footer>
+</div>
+
+<script>
+(function(){
+  var KEY='ko2-missions-v1', store={done:{},size:0};
+  try{var s=JSON.parse(localStorage.getItem(KEY));if(s&&s.done)store=s;}catch(e){}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}}
+
+  var root=document.documentElement;
+  function applySize(){root.setAttribute('data-size',String(store.size||0));}
+  applySize();
+  var TINTS=['','cream','blue','green'];
+  function applyTint(){var t=TINTS[store.tint||0];if(t)root.setAttribute('data-tint',t);else root.removeAttribute('data-tint');}
+  applyTint();
+  document.getElementById('tint').onclick=function(){store.tint=((store.tint||0)+1)%TINTS.length;applyTint();save();};
+  document.getElementById('bigger').onclick=function(){store.size=Math.min(2,(store.size||0)+1);applySize();save();};
+  document.getElementById('smaller').onclick=function(){store.size=Math.max(0,(store.size||0)-1);applySize();save();};
+
+  var canSpeak=('speechSynthesis' in window)&&('SpeechSynthesisUtterance' in window);
+  var views=[].slice.call(document.querySelectorAll('[data-view]'));
+
+  views.forEach(function(v){
+    var n=0;
+    [].forEach.call(v.querySelectorAll('ol.steps>li'),function(li){
+      var id=v.id+'-'+(n++);
+      var txt=document.createElement('span');txt.className='txt';
+      while(li.firstChild)txt.appendChild(li.firstChild);
+      var b=document.createElement('button');b.type='button';b.className='check';
+      b.setAttribute('aria-label','Mark step done');
+      function paint(){var d=!!store.done[id];li.classList.toggle('done',d);b.setAttribute('aria-pressed',d?'true':'false');}
+      b.onclick=function(){if(store.done[id])delete store.done[id];else store.done[id]=1;save();paint();counts();};
+      li.appendChild(b);li.appendChild(txt);
+      if(canSpeak){
+        var sp=document.createElement('button');sp.type='button';sp.className='say';sp.textContent='Listen';
+        sp.onclick=function(){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(txt.textContent.replace(/−/g,' minus ').replace(/\+/g,' plus '));u.rate=.9;speechSynthesis.speak(u);}catch(e){}};
+        li.appendChild(sp);
+      }else{li.appendChild(document.createElement('span'));}
+      paint();
+    });
+  });
+
+
+  /* ---- picture of the K.O. II, drawn from the official hardware diagram ---- */
+  var SHOW={'mission-1':[],'mission-2':['MAIN','A','B','C','D','PLAY','PADS'],
+    'mission-3':['SOUND','A','MINUS','PLUS','p1','p2','p3','SHIFT'],
+    'mission-4':['TEMPO','X','A','RECORD','PLAY','p1','p2','p3'],
+    'mission-5':['SOUND','B','KEYS','RECORD','PLAY','PADS'],
+    'mission-6':['D','SAMPLE','MINUS','PLUS','MIC','PADS'],
+    'mission-7':['FX','MINUS','PLUS','SLIDER','X','Y','PLAY'],
+    'mission-8':['SHIFT','MAIN','MINUS','PLUS','ERASE'],
+    'mission-9':['FADER','SLIDER','p4','p7'],
+    'fast-jam':['PLAY','A','B','C','D','PADS'],'fast-fx':['PLAY','FX','PADS'],
+    'fast-voice':['D','SAMPLE','MIC','PADS','MAIN'],'fast-beat':['MAIN','A','RECORD','PLAY','PADS'],
+    'fast-notes':['KEYS','PADS']};
+  function device(hi){
+    var H={},any=hi.length>0,o=[],F='font-family="Lexend,Verdana,sans-serif"';
+    hi.forEach(function(k){H[k]=1;});
+    function on(n){return H[n]||(H.PADS&&/^p/.test(n));}
+    function op(n){return any&&!on(n)?' opacity=".38"':'';}
+    function ring(n,x,y,w,h,r){return on(n)?'<rect class="ring" x="'+(x-4)+'" y="'+(y-4)+'" width="'+(w+8)+'" height="'+(h+8)+'" rx="'+(r||7)+'" fill="none" stroke="#ff3d00" stroke-width="4"/>':'';}
+    function btn(n,x,y,w,h,fill,label,tc,fs){
+      o.push('<g'+op(n)+'><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="4" fill="'+fill+'" stroke="#1b1b1b" stroke-width="1"/>'+
+        (label?'<text x="'+(x+w/2)+'" y="'+(y+h/2+(fs||7)*.36)+'" text-anchor="middle" font-size="'+(fs||7)+'" font-weight="600" fill="'+(tc||'#fff')+'" '+F+'>'+label+'</text>':'')+'</g>'+ring(n,x,y,w,h));
+    }
+    function knob(n,cx,cy,r,fill,label){
+      o.push('<g'+op(n)+'><circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+fill+'" stroke="#1b1b1b"/><text x="'+cx+'" y="'+(cy-r-4)+'" text-anchor="middle" font-size="8" font-weight="600" fill="#333" '+F+'>'+label+'</text></g>'+ring(n,cx-r,cy-r,2*r,2*r,r+4));
+    }
+    o.push('<rect x="1" y="1" width="358" height="486" rx="8" fill="#d6d6d2" stroke="#1b1b1b" stroke-width="2"/>');
+    /* top edge */
+    [['OUTPUT',4,40,'#eee','#222'],['INPUT',84,34,'#f05a28','#fff'],['SYNC',124,34,'#222','#fff'],['MIDI',160,34,'#222','#fff'],['USB',262,30,'#8a9199','#fff'],['POWER',306,48,'#eee','#222']].forEach(function(j){
+      o.push('<g'+op(j[0])+'><rect x="'+j[1]+'" y="3" width="'+j[2]+'" height="13" fill="'+j[3]+'" stroke="#1b1b1b" stroke-width=".8"/><text x="'+(j[1]+j[2]/2)+'" y="12.5" text-anchor="middle" font-size="6" font-weight="600" fill="'+j[4]+'" '+F+'>'+j[0]+'</text></g>'+ring(j[0],j[1],3,j[2],13,4));});
+    /* lid, speaker, mic */
+    o.push('<g'+op('LID')+'><rect x="4" y="18" width="236" height="96" fill="#e6e6e2" stroke="#1b1b1b"/><text x="16" y="46" font-size="15" font-weight="600" fill="#222" '+F+'>K.O. II</text><text x="16" y="106" font-size="8" fill="#333" '+F+'>128 MB SAMPLER COMPOSER</text></g>');
+    var dots='';for(var a=0;a<9;a++)for(var b=0;b<7;b++)dots+='<circle cx="'+(252+a*12)+'" cy="'+(27+b*12.5)+'" r="3.6" fill="#555"/>';
+    o.push('<g'+op('SPEAKER')+'><rect x="244" y="18" width="112" height="96" fill="#3a3a3a" stroke="#1b1b1b"/>'+dots+'</g>');
+    o.push('<g'+op('MIC')+'><circle cx="252" cy="104" r="4.5" fill="#f05a28" stroke="#1b1b1b"/><text x="262" y="107" font-size="6.5" font-weight="700" fill="#fff" '+F+'>MIC</text></g>'+ring('MIC',246,98,34,12,6));
+    /* screen */
+    o.push('<g'+op('SCREEN')+'><path d="M4 118H356V160L290 204H4Z" fill="#111"/><path d="M356 160V204H290Z" fill="#6b6f75"/><text x="16" y="166" font-size="9" font-weight="600" fill="#f05a28" '+F+'>SCREEN</text></g>');
+    /* row under the screen */
+    knob('VOLUME',28,246,13,'#e9e9e6','VOLUME');
+    btn('SOUND',66,234,30,24,'#2a2a2a','SOUND',null,7);
+    btn('MAIN',114,234,30,24,'#2a2a2a','MAIN',null,7.5);
+    btn('TEMPO',162,234,30,24,'#2a2a2a','TEMPO',null,7);
+    knob('X',276,246,15,'#f05a28','X');
+    knob('Y',324,246,15,'#2a2a2a','Y');
+    /* left column */
+    btn('KEYS',14,280,32,18,'#2a2a2a','KEYS',null,7.5);
+    btn('FADER',14,312,32,18,'#2a2a2a','FADER',null,7);
+    o.push('<g'+op('SLIDER')+'><rect x="28" y="344" width="4" height="88" fill="#1b1b1b"/><rect x="18" y="356" width="24" height="16" rx="4" fill="#8a8f96" stroke="#1b1b1b"/></g>'+ring('SLIDER',16,342,28,92));
+    btn('SHIFT',14,446,32,18,'#b9bcc0','SHIFT','#222',7);
+    /* groups */
+    ['A','B','C','D'].forEach(function(g,i){btn(g,62,278+i*48,34,40,'#8a8f96',g,'#fff',11);});
+    /* pads */
+    var P=[['p7','7','LEVEL'],['p8','8','PITCH'],['p9','9','TIME'],['p4','4','LPF'],['p5','5','HPF'],['p6','6','FX'],['p1','1','ATK'],['p2','2','REL'],['p3','3','PAN'],['pdot','.','TUNE'],['p0','0','VEL'],['pENTER','ENTER','MOD']];
+    P.forEach(function(p,i){var x=112+(i%3)*48,y=278+Math.floor(i/3)*48;
+      o.push('<text x="'+(x+20)+'" y="'+(y-2.5)+'" text-anchor="middle" font-size="6.2" font-weight="600" fill="#333"'+op(p[0])+' '+F+'>'+p[2]+'</text>');
+      btn(p[0],x,y,40,40,'#1e1e1e',p[1],'#fff',p[1].length>1?7:12);});
+    /* right side */
+    btn('SAMPLE',262,278,36,24,'#f05a28','SAMPLE',null,7);
+    btn('TIMING',310,278,36,24,'#2a2a2a','TIMING',null,7);
+    btn('FX',262,326,36,24,'#2a2a2a','FX',null,10);
+    btn('ERASE',310,326,36,24,'#eee','ERASE','#222',7.5);
+    btn('MINUS',262,376,36,34,'#eee','−','#222',14);
+    btn('PLUS',310,376,36,34,'#eee','+','#222',14);
+    btn('RECORD',262,424,36,38,'#f05a28','RECORD',null,7);
+    btn('PLAY',310,424,36,38,'#8a8f96','PLAY',null,8.5);
+    return '<svg viewBox="0 0 360 488" role="img" aria-label="Drawing of the K.O. II seen from above">'+o.join('')+'</svg>';
+  }
+  views.forEach(function(v){
+    var hi=SHOW[v.id];if(!hi)return;
+    var f=document.createElement('figure');f.className='dev';
+    f.innerHTML=device(hi)+'<figcaption>'+(hi.length?'The orange rings show the buttons you need here.':'Your K.O. II from above. Sockets and the power switch are on the top edge.')+'</figcaption>';
+    var after=v.querySelector('.goal')||v.querySelector('h2');
+    after.parentNode.insertBefore(f,after.nextSibling);
+  });
+
+  /* progress bar on every page that has steps */
+  views.forEach(function(v){
+    if(v.id==='home'||!v.querySelector('ol.steps'))return;
+    var d=document.createElement('div');d.className='prog';
+    d.innerHTML='<span></span><div class="track"><div class="fill"></div></div>';
+    var h=v.querySelector('h2');h.parentNode.insertBefore(d,h.nextSibling);
+  });
+  function counts(){
+    var next=null;
+    views.forEach(function(v){
+      var lis=[].slice.call(v.querySelectorAll('ol.steps>li'));if(!lis.length)return;
+      var d=0,now=null;
+      lis.forEach(function(li){li.classList.remove('now');if(li.classList.contains('done'))d++;else if(!now)now=li;});
+      if(now)now.classList.add('now');
+      v.classList.toggle('complete',d===lis.length);
+      var p=v.querySelector('.prog');
+      if(p){p.querySelector('span').textContent=d===lis.length?'All '+lis.length+' steps done':d+' of '+lis.length+' steps done';
+        p.querySelector('.fill').style.width=Math.round(100*d/lis.length)+'%';}
+      if(!next&&/^mission-/.test(v.id)&&d<lis.length)next={v:v,d:d,n:lis.length};
+    });
+    var r=document.getElementById('resume');
+    if(next){var t=next.v.querySelector('h2').textContent,num=next.v.id.split('-')[1];
+      r.href='#'+next.v.id;
+      r.innerHTML=(next.d?'Carry on with mission '+num:'Start mission '+num)+'<small>'+t+(next.d?' · '+next.d+' of '+next.n+' steps done':'')+'</small>';
+    }else{r.href='#mission-9';r.innerHTML='Every mission done!<small>Go and make music.</small>';}
+    [].forEach.call(document.querySelectorAll('.missions a[data-m]'),function(a){
+      var v=document.getElementById(a.getAttribute('data-m'));
+      var all=v.querySelectorAll('ol.steps>li').length,d=v.querySelectorAll('ol.steps>li.done').length;
+      a.querySelector('.count').textContent=d===all?'Done ✓':d+' of '+all;
+      a.classList.toggle('alldone',d===all);
+    });
+  }
+  counts();
+
+  function show(){
+    var h=(location.hash||'#home').slice(1),t=document.getElementById(h);
+    if(!t||!t.hasAttribute('data-view'))t=document.getElementById('home');
+    views.forEach(function(v){v.classList.toggle('on',v===t);});
+    try{if(canSpeak)speechSynthesis.cancel();}catch(e){}
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange',show);show();
+})();
+</script>
+</body>
+</html>
