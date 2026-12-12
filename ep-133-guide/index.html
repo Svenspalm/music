@@ -146,7 +146,17 @@ footer{margin-top:3rem;font-size:.9rem;color:var(--soft)}
 .fast a small{display:block;font-weight:500;color:var(--soft);font-size:.9rem;margin-top:.2rem}
 figure.dev{margin:1rem 0;max-width:27rem}
 figure.dev svg{display:block;width:100%;height:auto;border-radius:.8rem}
-figure.dev figcaption{font-size:.9rem;color:var(--soft);margin-top:.3rem}
+ol.steps>li>figure.dev{grid-column:1/-1;margin:.5rem 0 0;max-width:23rem}
+figure.dev .el{transition:opacity .25s}
+figure.dev svg.focus .el{opacity:.35}
+figure.dev svg.focus .el.lit{opacity:1}
+figure.dev .ring{opacity:0}
+figure.dev .ring.lit{opacity:1}
+figure.dev .badge{display:none}
+figure.dev .ring.lit.num .badge{display:block}
+@media (prefers-reduced-motion:no-preference){figure.dev .ring.pop rect{animation:pop .6s ease-out}}
+@keyframes pop{0%{stroke-width:16;stroke-opacity:.25}100%{stroke-width:5;stroke-opacity:1}}
+figure.dev figcaption{display:flex;gap:.6rem;justify-content:space-between;align-items:center;flex-wrap:wrap;font-size:.9rem;color:var(--soft);margin-top:.3rem}
 
 @media print{
   html{font-size:13pt}
@@ -155,7 +165,7 @@ figure.dev figcaption{font-size:.9rem;color:var(--soft);margin-top:.3rem}
   .view .box.win{display:block}
   .prog,.resume{display:none!important}
   #home{break-before:auto}
-  .bar .tools,.nav,.say{display:none!important}
+  .bar .tools,.nav,.say,.animbtn{display:none!important}
   ol.steps>li.now{border-width:2px;border-color:var(--line)}
   figure.dev{max-width:11cm;break-inside:avoid}
   ol.steps>li,.box,dl.list div,.missions a{break-inside:avoid;background:#fff}
@@ -200,6 +210,7 @@ figure.dev figcaption{font-size:.9rem;color:var(--soft);margin-top:.3rem}
       <li>Pick a mission. Each one takes 5 to 10 minutes.</li>
       <li>Do one step. Tap its number to tick it off.</li>
       <li>The step with the orange edge is your next one.</li>
+      <li>The picture under it lights up the keys to press. Follow the numbers.</li>
       <li>Tap <b>Listen</b> to hear a step read out loud.</li>
       <li>Tap <b>Colour</b> at the top to change the background. Tap <b>A+</b> for bigger letters.</li>
       <li>Stop any time. Your ticks are saved.</li>
@@ -238,7 +249,7 @@ figure.dev figcaption{font-size:.9rem;color:var(--soft);margin-top:.3rem}
   <h2>Hear a song and jam along</h2>
   <ol class="steps">
     <li>Press <kbd>PLAY</kbd>. A song starts.</li>
-    <li>Tap the pads along with it.</li>
+    <li data-keys="PADS">Tap the pads along with it.</li>
     <li>Press <kbd>A</kbd>, <kbd>B</kbd>, <kbd>C</kbd> or <kbd>D</kbd> for other sounds. Keep tapping.</li>
   </ol>
   <div class="box try"><h3>More</h3><p>Another song: hold <kbd>MAIN</kbd> and press pad <kbd>2</kbd>, <kbd>3</kbd>, <kbd>4</kbd> or <kbd>5</kbd>. Stop with <kbd>PLAY</kbd>.</p></div>
@@ -251,7 +262,7 @@ figure.dev figcaption{font-size:.9rem;color:var(--soft);margin-top:.3rem}
   <ol class="steps">
     <li>Press <kbd>PLAY</kbd>. A song starts.</li>
     <li>Hold <kbd>FX</kbd>. Keep holding.</li>
-    <li>Press any pad. Press harder. Try them all.</li>
+    <li data-keys="FX,PADS">Press any pad. Press harder. Try them all.</li>
   </ol>
   <div class="box try"><h3>More</h3><p>Press two pads at once. Want to know how effects work? That is <a href="#mission-7">mission 7</a>.</p></div>
   <div class="nav"><a href="#home">All fast tracks</a><a class="next" href="#fast-voice">Next: my voice on a pad</a></div>
@@ -263,8 +274,8 @@ figure.dev figcaption{font-size:.9rem;color:var(--soft);margin-top:.3rem}
   <ol class="steps">
     <li>Press <kbd>D</kbd>.</li>
     <li>Press <kbd>SAMPLE</kbd>. The pads blink.</li>
-    <li>Hold a blinking pad and say something. Let go.</li>
-    <li>Tap the pad. That is you!</li>
+    <li data-keys="PADS,MIC">Hold a blinking pad and say something. Let go.</li>
+    <li data-keys="PADS">Tap the pad. That is you!</li>
     <li>Press <kbd>MAIN</kbd>.</li>
   </ol>
   <div class="box try"><h3>More</h3><p>No sound recorded? Press <kbd>−</kbd> or <kbd>+</kbd> after step 2 until the screen shows the mic. The full version is <a href="#mission-6">mission 6</a>.</p></div>
@@ -278,7 +289,7 @@ figure.dev figcaption{font-size:.9rem;color:var(--soft);margin-top:.3rem}
     <li>Hold <kbd>MAIN</kbd> and press pad <kbd>1</kbd>. Then press <kbd>A</kbd>.</li>
     <li>Tap <kbd>RECORD</kbd>. Then tap <kbd>PLAY</kbd>.</li>
     <li>Wait for 4 clicks.</li>
-    <li>Tap pads. Your hits get added to the song and loop.</li>
+    <li data-keys="PADS">Tap pads. Your hits get added to the song and loop.</li>
     <li>Press <kbd>PLAY</kbd> to stop.</li>
   </ol>
   <div class="box try"><h3>More</h3><p>Do not like what you added? Hold <kbd>SHIFT</kbd> and press <kbd>B</kbd>. That is undo. To build a beat from nothing, do <a href="#mission-3">mission 3</a> and <a href="#mission-4">mission 4</a>.</p></div>
@@ -289,9 +300,9 @@ figure.dev figcaption{font-size:.9rem;color:var(--soft);margin-top:.3rem}
   <span class="tag">Fast track · 1 minute</span>
   <h2>Play a tune</h2>
   <ol class="steps">
-    <li>Tap a pad with a sound you like.</li>
+    <li data-keys="PADS">Tap a pad with a sound you like.</li>
     <li>Press <kbd>KEYS</kbd>.</li>
-    <li>Tap the pads. Same sound, 12 different notes.</li>
+    <li data-keys="PADS">Tap the pads. Same sound, 12 different notes.</li>
   </ol>
   <div class="box try"><h3>More</h3><p>Press <kbd>MAIN</kbd> to go back to normal. Bass lines are in <a href="#mission-5">mission 5</a>.</p></div>
   <div class="nav"><a href="#home">All fast tracks</a><a class="next" href="#mission-1">Start mission 1</a></div>
@@ -305,17 +316,17 @@ figure.dev figcaption{font-size:.9rem;color:var(--soft);margin-top:.3rem}
 
   <h3>Turn it on</h3>
   <ol class="steps">
-    <li>Give it power. Plug a USB-C cable into the top edge. <small>Or lift the top lid and put in 4 AAA batteries.</small></li>
-    <li>Find the orange power switch. It is on the top edge, on the right. Slide it. The screen lights up.</li>
-    <li>Turn the knob marked VOLUME. It is on the left, under the screen. Set it to the middle.</li>
-    <li>Want headphones? Plug them into the socket marked OUTPUT. It is on the top edge, on the left.</li>
-    <li>Press any of the 12 big pads. You should hear a sound.</li>
+    <li data-keys="USB">Give it power. Plug a USB-C cable into the top edge. <small>Or lift the top lid and put in 4 AAA batteries.</small></li>
+    <li data-keys="POWER">Find the orange power switch. It is on the top edge, on the right. Slide it. The screen lights up.</li>
+    <li data-keys="VOLUME">Turn the knob marked VOLUME. It is on the left, under the screen. Set it to the middle.</li>
+    <li data-keys="OUTPUT">Want headphones? Plug them into the socket marked OUTPUT. It is on the top edge, on the left.</li>
+    <li data-keys="PADS">Press any of the 12 big pads. You should hear a sound.</li>
   </ol>
 
   <h3>Button hunt</h3>
   <p>Find each one on your K.O. II. Tick it when you spot it.</p>
   <ol class="steps">
-    <li>The 12 pads. They look like a calculator. <small>You play sounds with them. You also type numbers with them.</small></li>
+    <li data-keys="PADS">The 12 pads. They look like a calculator. <small>You play sounds with them. You also type numbers with them.</small></li>
     <li><kbd>A</kbd> <kbd>B</kbd> <kbd>C</kbd> <kbd>D</kbd> <small>Four groups. Each group has its own 12 sounds.</small></li>
     <li><kbd>PLAY</kbd> and <kbd>RECORD</kbd> <small>Start, stop and record your beat.</small></li>
     <li><kbd>−</kbd> and <kbd>+</kbd> <small>Go down or up. You will use these a lot.</small></li>
@@ -323,8 +334,8 @@ figure.dev figcaption{font-size:.9rem;color:var(--soft);margin-top:.3rem}
     <li><kbd>SOUND</kbd> <kbd>TEMPO</kbd> <kbd>KEYS</kbd> <kbd>FADER</kbd></li>
     <li><kbd>SAMPLE</kbd> <kbd>TIMING</kbd> <kbd>FX</kbd> <kbd>ERASE</kbd></li>
     <li><kbd>SHIFT</kbd> <small>Hold it to get a button's second job.</small></li>
-    <li>Knob X is orange. Knob Y is black. <small>They change different things on different pages.</small></li>
-    <li>The slider on the left. It is called the fader.</li>
+    <li data-keys="X,Y">Knob X is orange. Knob Y is black. <small>They change different things on different pages.</small></li>
+    <li data-keys="SLIDER">The slider on the left. It is called the fader.</li>
   </ol>
 
 
@@ -339,11 +350,11 @@ figure.dev figcaption{font-size:.9rem;color:var(--soft);margin-top:.3rem}
   <p class="goal">Goal: hear what your K.O. II can do.</p>
   <ol class="steps">
     <li>Press <kbd>MAIN</kbd>.</li>
-    <li>Press <kbd>A</kbd>. Now tap some pads. <small>Tap soft. Tap hard. Tap fast.</small></li>
-    <li>Press <kbd>B</kbd>. Tap the pads again. New sounds!</li>
+    <li data-keys="A,PADS">Press <kbd>A</kbd>. Now tap some pads. <small>Tap soft. Tap hard. Tap fast.</small></li>
+    <li data-keys="B,PADS">Press <kbd>B</kbd>. Tap the pads again. New sounds!</li>
     <li>Try <kbd>C</kbd> and <kbd>D</kbd> too.</li>
     <li>Press <kbd>PLAY</kbd>. A built-in song starts.</li>
-    <li>Play pads on top of the song.</li>
+    <li data-keys="PADS">Play pads on top of the song.</li>
     <li>Press <kbd>PLAY</kbd> again to stop.</li>
     <li>Hear a different song. Hold <kbd>MAIN</kbd> and press pad <kbd>2</kbd>. Then press <kbd>PLAY</kbd>. <small>Each number is a project. A project is one song.</small></li>
   </ol>
@@ -380,9 +391,9 @@ figure.dev figcaption{font-size:.9rem;color:var(--soft);margin-top:.3rem}
     <li>Press <kbd>SOUND</kbd>.</li>
     <li>Press <kbd>A</kbd>. Then press pad <kbd>1</kbd>.</li>
     <li>Press <kbd>+</kbd> or <kbd>−</kbd> to try sounds. Stop on a kick you like. <small>Kicks are numbers 1 to 99.</small></li>
-    <li>Press pad <kbd>2</kbd>. Now find a snare. <small>Snares start at 100. Hold <kbd>SHIFT</kbd> and press <kbd>+</kbd> to jump 10 at a time.</small></li>
-    <li>Press pad <kbd>3</kbd>. Find a hi-hat. <small>Hi-hats start at 200.</small></li>
-    <li>Press <kbd>MAIN</kbd>. Tap pads 1, 2 and 3. That is your drum kit.</li>
+    <li data-keys="p2,MINUS,PLUS">Press pad <kbd>2</kbd>. Now find a snare. <small>Snares start at 100. Hold <kbd>SHIFT</kbd> and press <kbd>+</kbd> to jump 10 at a time.</small></li>
+    <li data-keys="p3,MINUS,PLUS">Press pad <kbd>3</kbd>. Find a hi-hat. <small>Hi-hats start at 200.</small></li>
+    <li data-keys="MAIN,p1,p2,p3">Press <kbd>MAIN</kbd>. Tap pads 1, 2 and 3. That is your drum kit.</li>
   </ol>
 
   <div class="box try">
@@ -402,7 +413,7 @@ figure.dev figcaption{font-size:.9rem;color:var(--soft);margin-top:.3rem}
   <h3>Set the speed</h3>
   <ol class="steps">
     <li>Press <kbd>TEMPO</kbd>.</li>
-    <li>Turn knob X until the screen says 90. <small>That is 90 beats per minute. A relaxed speed.</small></li>
+    <li data-keys="X">Turn knob X until the screen says 90. <small>That is 90 beats per minute. A relaxed speed.</small></li>
     <li>Press <kbd>MAIN</kbd>. Then press <kbd>A</kbd>.</li>
   </ol>
 
@@ -447,11 +458,11 @@ figure.dev figcaption{font-size:.9rem;color:var(--soft);margin-top:.3rem}
   <p class="goal">Goal: play notes on top of your drums.</p>
   <ol class="steps">
     <li>Press <kbd>SOUND</kbd>. Press <kbd>B</kbd>. Press pad <kbd>1</kbd>.</li>
-    <li>Find a bass sound. <small>Bass is numbers 400 to 499. Hold <kbd>SHIFT</kbd> and press <kbd>+</kbd> to jump 10 at a time.</small></li>
+    <li data-keys="MINUS,PLUS">Find a bass sound. <small>Bass is numbers 400 to 499. Hold <kbd>SHIFT</kbd> and press <kbd>+</kbd> to jump 10 at a time.</small></li>
     <li>Press <kbd>KEYS</kbd>.</li>
-    <li>Tap different pads. Same sound, different notes. <small>The pads are now like a small piano.</small></li>
-    <li>Press <kbd>PLAY</kbd>. Your drums start. Jam along with the bass.</li>
-    <li>Found a part you like? Hold <kbd>RECORD</kbd> and play it. Let go when you are done.</li>
+    <li data-keys="PADS">Tap different pads. Same sound, different notes. <small>The pads are now like a small piano.</small></li>
+    <li data-keys="PLAY,PADS">Press <kbd>PLAY</kbd>. Your drums start. Jam along with the bass.</li>
+    <li data-keys="RECORD,PADS">Found a part you like? Hold <kbd>RECORD</kbd> and play it. Let go when you are done.</li>
     <li>Press <kbd>PLAY</kbd> to stop. Press <kbd>MAIN</kbd> to go home.</li>
   </ol>
   <div class="box try">
@@ -475,8 +486,8 @@ figure.dev figcaption{font-size:.9rem;color:var(--soft);margin-top:.3rem}
     <li>Press <kbd>SAMPLE</kbd>. The pads blink.</li>
     <li>Press <kbd>−</kbd> or <kbd>+</kbd> until the screen shows the mic.</li>
     <li>Get your sound ready. A clap. Your voice. A pen on a cup.</li>
-    <li>Hold down a blinking pad. Make the sound. Let go.</li>
-    <li>Tap the pad. You hear your sound!</li>
+    <li data-keys="PADS,MIC">Hold down a blinking pad. Make the sound. Let go.</li>
+    <li data-keys="PADS">Tap the pad. You hear your sound!</li>
     <li>Not happy? Press <kbd>SAMPLE</kbd> and do it again.</li>
     <li>Press <kbd>MAIN</kbd>. It saves by itself.</li>
   </ol>
@@ -488,10 +499,10 @@ figure.dev figcaption{font-size:.9rem;color:var(--soft);margin-top:.3rem}
 
   <h3>Cut off the silence</h3>
   <ol class="steps">
-    <li>Hold <kbd>SHIFT</kbd> and press <kbd>SOUND</kbd>. Then tap your pad.</li>
+    <li data-keys="SHIFT,SOUND,PADS">Hold <kbd>SHIFT</kbd> and press <kbd>SOUND</kbd>. Then tap your pad.</li>
     <li>Press <kbd>+</kbd> once to reach the trim page.</li>
-    <li>Turn knob X. It moves where the sound starts.</li>
-    <li>Turn knob Y. It changes how long the sound is.</li>
+    <li data-keys="X">Turn knob X. It moves where the sound starts.</li>
+    <li data-keys="Y">Turn knob Y. It changes how long the sound is.</li>
     <li>Press <kbd>MAIN</kbd> when it sounds tight.</li>
   </ol>
 
@@ -518,8 +529,8 @@ figure.dev figcaption{font-size:.9rem;color:var(--soft);margin-top:.3rem}
     <li>Press <kbd>PLAY</kbd> so your beat runs.</li>
     <li>Press <kbd>FX</kbd>.</li>
     <li>Press <kbd>+</kbd> or <kbd>−</kbd> to pick an effect. Start with delay. <small>Delay is an echo.</small></li>
-    <li>Press <kbd>A</kbd>. Slowly push the fader up. <small>The fader sets how much effect group A gets.</small></li>
-    <li>Turn knob X and knob Y. Listen to what changes.</li>
+    <li data-keys="A,SLIDER">Press <kbd>A</kbd>. Slowly push the fader up. <small>The fader sets how much effect group A gets.</small></li>
+    <li data-keys="X,Y">Turn knob X and knob Y. Listen to what changes.</li>
     <li>Try the other effects with <kbd>+</kbd>.</li>
     <li>Press <kbd>MAIN</kbd> to go home.</li>
   </ol>
@@ -542,10 +553,10 @@ figure.dev figcaption{font-size:.9rem;color:var(--soft);margin-top:.3rem}
   <ol class="steps">
     <li>Press <kbd>PLAY</kbd>.</li>
     <li>Hold <kbd>FX</kbd>. Keep holding.</li>
-    <li>Press a pad. The beat does something wild.</li>
-    <li>Press harder. The effect gets stronger.</li>
-    <li>Try all 12 pads. Find your 3 favourites.</li>
-    <li>Press two pads at once.</li>
+    <li data-keys="FX,PADS">Press a pad. The beat does something wild.</li>
+    <li data-keys="FX,PADS">Press harder. The effect gets stronger.</li>
+    <li data-keys="FX,PADS">Try all 12 pads. Find your 3 favourites.</li>
+    <li data-keys="FX,PADS">Press two pads at once.</li>
   </ol>
   <div class="box try">
     <h3>What to listen for</h3>
@@ -570,10 +581,10 @@ figure.dev figcaption{font-size:.9rem;color:var(--soft);margin-top:.3rem}
     <li>Press <kbd>MAIN</kbd>. Press <kbd>PLAY</kbd> and check your beat sounds good.</li>
     <li>Hold <kbd>SHIFT</kbd> and press <kbd>MAIN</kbd>. <small>This is called commit. It saves scene 1 and gives you a copy as scene 2.</small></li>
     <li>You are now in scene 2. Change something. <small>Idea: hold <kbd>ERASE</kbd> and tap the hi-hat pad while it plays. The hi-hats vanish.</small></li>
-    <li>Add something new. Hold <kbd>RECORD</kbd> and tap a pad.</li>
+    <li data-keys="RECORD,PADS">Add something new. Hold <kbd>RECORD</kbd> and tap a pad.</li>
     <li>Go back to scene 1. Hold <kbd>MAIN</kbd> and press <kbd>−</kbd>.</li>
     <li>Go to scene 2. Hold <kbd>MAIN</kbd> and press <kbd>+</kbd>.</li>
-    <li>Switch between them while the beat plays. That is a song!</li>
+    <li data-keys="MAIN,MINUS,PLUS">Switch between them while the beat plays. That is a song!</li>
   </ol>
 
   <div class="box try">
@@ -598,7 +609,7 @@ figure.dev figcaption{font-size:.9rem;color:var(--soft);margin-top:.3rem}
   <ol class="steps">
     <li>Press <kbd>PLAY</kbd>. Press <kbd>A</kbd>.</li>
     <li>Hold <kbd>FADER</kbd> and press pad <kbd>4</kbd>. <small>The tiny label above it says LPF.</small></li>
-    <li>Move the fader. The drums go muffled and bright.</li>
+    <li data-keys="SLIDER">Move the fader. The drums go muffled and bright.</li>
     <li>Go back to normal. Hold <kbd>FADER</kbd> and press pad <kbd>7</kbd>. <small>Its label says LEVEL. That is volume.</small></li>
   </ol>
 
@@ -606,22 +617,22 @@ figure.dev figcaption{font-size:.9rem;color:var(--soft);margin-top:.3rem}
   <ol class="steps">
     <li>Press <kbd>PLAY</kbd>.</li>
     <li>Hold <kbd>SHIFT</kbd> and hold <kbd>TEMPO</kbd>. Let go after a moment. <small>That piece of the beat now repeats.</small></li>
-    <li>Turn knob Y to make the piece shorter or longer.</li>
+    <li data-keys="Y">Turn knob Y to make the piece shorter or longer.</li>
     <li>Press <kbd>TEMPO</kbd> to stop the loop.</li>
   </ol>
 
   <h3>Chop a long sample into pieces</h3>
   <ol class="steps">
     <li>Sample something long. A few seconds of a song or of you talking.</li>
-    <li>Tap that pad. Then hold <kbd>SHIFT</kbd> and press <kbd>SAMPLE</kbd>.</li>
+    <li data-keys="PADS,SHIFT,SAMPLE">Tap that pad. Then hold <kbd>SHIFT</kbd> and press <kbd>SAMPLE</kbd>.</li>
     <li>Press <kbd>C</kbd>. The pieces land on the pads of group C. <small>Careful: this replaces the sounds that were in group C.</small></li>
-    <li>Tap the pads. Each pad plays one piece.</li>
+    <li data-keys="PADS">Tap the pads. Each pad plays one piece.</li>
   </ol>
 
   <h3>Back up your songs</h3>
   <p>Ask an adult to help the first time.</p>
   <ol class="steps">
-    <li>Plug the K.O. II into a computer with a USB-C cable.</li>
+    <li data-keys="USB">Plug the K.O. II into a computer with a USB-C cable.</li>
     <li>Open Chrome or Edge. Go to teenage.engineering/apps/ep-sample-tool</li>
     <li>Click allow when it asks about MIDI.</li>
     <li>Use backup to save your projects. You can also drag in new sounds.</li>
@@ -752,7 +763,8 @@ figure.dev figcaption{font-size:.9rem;color:var(--soft);margin-top:.3rem}
   });
 
 
-  /* ---- picture of the K.O. II, drawn from the official hardware diagram ---- */
+  /* ---- picture of the K.O. II, drawn from the official hardware diagram.
+     It sits under the current step and lights the keys for that step, in order. ---- */
   var SHOW={'mission-1':[],'mission-2':['MAIN','A','B','C','D','PLAY','PADS'],
     'mission-3':['SOUND','A','MINUS','PLUS','p1','p2','p3','SHIFT'],
     'mission-4':['TEMPO','X','A','RECORD','PLAY','p1','p2','p3'],
@@ -764,50 +776,52 @@ figure.dev figcaption{font-size:.9rem;color:var(--soft);margin-top:.3rem}
     'fast-jam':['PLAY','A','B','C','D','PADS'],'fast-fx':['PLAY','FX','PADS'],
     'fast-voice':['D','SAMPLE','MIC','PADS','MAIN'],'fast-beat':['MAIN','A','RECORD','PLAY','PADS'],
     'fast-notes':['KEYS','PADS']};
-  function device(hi){
-    var H={},any=hi.length>0,o=[],F='font-family="Lexend,Verdana,sans-serif"';
-    hi.forEach(function(k){H[k]=1;});
-    function on(n){return H[n]||(H.PADS&&/^p/.test(n));}
-    function op(n){return any&&!on(n)?' opacity=".38"':'';}
-    function ring(n,x,y,w,h,r){return on(n)?'<rect class="ring" x="'+(x-4)+'" y="'+(y-4)+'" width="'+(w+8)+'" height="'+(h+8)+'" rx="'+(r||7)+'" fill="none" stroke="#e6007e" stroke-width="5"/>':'';}
+  var PADNAMES=['p7','p8','p9','p4','p5','p6','p1','p2','p3','pdot','p0','pENTER'];
+  var TOP={USB:1,POWER:1,OUTPUT:1,MIC:1,SPEAKER:1,SCREEN:1,INPUT:1,SYNC:1,MIDI:1};
+  var KMAP={'−':'MINUS','+':'PLUS','ENTER':'pENTER','.':'pdot'};
+  function device(){
+    var o=[],F='font-family="Lexend,Verdana,sans-serif"';
+    function g(n){return '<g class="el" data-k="'+n+'">';}
+    function ring(n,x,y,w,h,r){
+      return '<g class="ring" data-k="'+n+'"><rect x="'+(x-4)+'" y="'+(y-4)+'" width="'+(w+8)+'" height="'+(h+8)+'" rx="'+(r||7)+'" fill="none" stroke="#e6007e" stroke-width="5"/>'+
+        '<g class="badge"><circle cx="'+(x-2)+'" cy="'+(y-2)+'" r="9" fill="#e6007e" stroke="#fff" stroke-width="1.5"/><text x="'+(x-2)+'" y="'+(y+2)+'" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" '+F+'></text></g></g>';
+    }
+    var rings=[];
     function btn(n,x,y,w,h,fill,label,tc,fs){
-      o.push('<g'+op(n)+'><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="4" fill="'+fill+'" stroke="#1b1b1b" stroke-width="1"/>'+
-        (label?'<text x="'+(x+w/2)+'" y="'+(y+h/2+(fs||7)*.36)+'" text-anchor="middle" font-size="'+(fs||7)+'" font-weight="600" fill="'+(tc||'#fff')+'" '+F+'>'+label+'</text>':'')+'</g>'+ring(n,x,y,w,h));
+      o.push(g(n)+'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="4" fill="'+fill+'" stroke="#1b1b1b" stroke-width="1"/>'+
+        (label?'<text x="'+(x+w/2)+'" y="'+(y+h/2+(fs||7)*.36)+'" text-anchor="middle" font-size="'+(fs||7)+'" font-weight="600" fill="'+(tc||'#fff')+'" '+F+'>'+label+'</text>':'')+'</g>');
+      rings.push(ring(n,x,y,w,h));
     }
     function knob(n,cx,cy,r,fill,label){
-      o.push('<g'+op(n)+'><circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+fill+'" stroke="#1b1b1b"/><text x="'+cx+'" y="'+(cy-r-4)+'" text-anchor="middle" font-size="8" font-weight="600" fill="#333" '+F+'>'+label+'</text></g>'+ring(n,cx-r,cy-r,2*r,2*r,r+4));
+      o.push(g(n)+'<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+fill+'" stroke="#1b1b1b"/><text x="'+cx+'" y="'+(cy-r-4)+'" text-anchor="middle" font-size="8" font-weight="600" fill="#333" '+F+'>'+label+'</text></g>');
+      rings.push(ring(n,cx-r,cy-r,2*r,2*r,r+4));
     }
     o.push('<rect x="1" y="1" width="358" height="486" rx="8" fill="#d6d6d2" stroke="#1b1b1b" stroke-width="2"/>');
-    /* top edge */
     [['OUTPUT',4,40,'#eee','#222'],['INPUT',84,34,'#f05a28','#fff'],['SYNC',124,34,'#222','#fff'],['MIDI',160,34,'#222','#fff'],['USB',262,30,'#8a9199','#fff'],['POWER',306,48,'#eee','#222']].forEach(function(j){
-      o.push('<g'+op(j[0])+'><rect x="'+j[1]+'" y="3" width="'+j[2]+'" height="13" fill="'+j[3]+'" stroke="#1b1b1b" stroke-width=".8"/><text x="'+(j[1]+j[2]/2)+'" y="12.5" text-anchor="middle" font-size="6" font-weight="600" fill="'+j[4]+'" '+F+'>'+j[0]+'</text></g>'+ring(j[0],j[1],3,j[2],13,4));});
-    /* lid, speaker, mic */
-    o.push('<g'+op('LID')+'><rect x="4" y="18" width="236" height="96" fill="#e6e6e2" stroke="#1b1b1b"/><text x="16" y="46" font-size="15" font-weight="600" fill="#222" '+F+'>K.O. II</text><text x="16" y="106" font-size="8" fill="#333" '+F+'>128 MB SAMPLER COMPOSER</text></g>');
+      o.push(g(j[0])+'<rect x="'+j[1]+'" y="3" width="'+j[2]+'" height="13" fill="'+j[3]+'" stroke="#1b1b1b" stroke-width=".8"/><text x="'+(j[1]+j[2]/2)+'" y="12.5" text-anchor="middle" font-size="6.5" font-weight="600" fill="'+j[4]+'" '+F+'>'+j[0]+'</text></g>');
+      rings.push(ring(j[0],j[1],5,j[2],11,4));});
+    o.push(g('LID')+'<rect x="4" y="18" width="236" height="96" fill="#e6e6e2" stroke="#1b1b1b"/><text x="16" y="46" font-size="15" font-weight="600" fill="#222" '+F+'>K.O. II</text><text x="16" y="106" font-size="8" fill="#333" '+F+'>128 MB SAMPLER COMPOSER</text></g>');
     var dots='';for(var a=0;a<9;a++)for(var b=0;b<7;b++)dots+='<circle cx="'+(252+a*12)+'" cy="'+(27+b*12.5)+'" r="3.6" fill="#555"/>';
-    o.push('<g'+op('SPEAKER')+'><rect x="244" y="18" width="112" height="96" fill="#3a3a3a" stroke="#1b1b1b"/>'+dots+'</g>');
-    o.push('<g'+op('MIC')+'><circle cx="252" cy="104" r="4.5" fill="#f05a28" stroke="#1b1b1b"/><text x="262" y="107" font-size="6.5" font-weight="700" fill="#fff" '+F+'>MIC</text></g>'+ring('MIC',246,98,34,12,6));
-    /* screen */
-    o.push('<g'+op('SCREEN')+'><path d="M4 118H356V160L290 204H4Z" fill="#111"/><path d="M356 160V204H290Z" fill="#6b6f75"/><text x="16" y="166" font-size="9" font-weight="600" fill="#f05a28" '+F+'>SCREEN</text></g>');
-    /* row under the screen */
+    o.push(g('SPEAKER')+'<rect x="244" y="18" width="112" height="96" fill="#3a3a3a" stroke="#1b1b1b"/>'+dots+'</g>');
+    o.push(g('MIC')+'<circle cx="252" cy="104" r="4.5" fill="#f05a28" stroke="#1b1b1b"/><text x="262" y="107" font-size="7" font-weight="700" fill="#fff" '+F+'>MIC</text></g>');
+    rings.push(ring('MIC',247,99,32,10,6));
+    o.push(g('SCREEN')+'<path d="M4 118H356V160L290 204H4Z" fill="#111"/><path d="M356 160V204H290Z" fill="#6b6f75"/><text x="16" y="166" font-size="9" font-weight="600" fill="#f05a28" '+F+'>SCREEN</text></g>');
     knob('VOLUME',28,246,13,'#e9e9e6','VOLUME');
     btn('SOUND',66,234,30,24,'#2a2a2a','SOUND',null,7);
     btn('MAIN',114,234,30,24,'#2a2a2a','MAIN',null,7.5);
     btn('TEMPO',162,234,30,24,'#2a2a2a','TEMPO',null,7);
     knob('X',276,246,15,'#f05a28','X');
     knob('Y',324,246,15,'#2a2a2a','Y');
-    /* left column */
     btn('KEYS',14,280,32,18,'#2a2a2a','KEYS',null,7.5);
     btn('FADER',14,312,32,18,'#2a2a2a','FADER',null,7);
-    o.push('<g'+op('SLIDER')+'><rect x="28" y="344" width="4" height="88" fill="#1b1b1b"/><rect x="18" y="356" width="24" height="16" rx="4" fill="#8a8f96" stroke="#1b1b1b"/></g>'+ring('SLIDER',16,342,28,92));
+    o.push(g('SLIDER')+'<rect x="28" y="344" width="4" height="88" fill="#1b1b1b"/><rect x="18" y="356" width="24" height="16" rx="4" fill="#8a8f96" stroke="#1b1b1b"/></g>');
+    rings.push(ring('SLIDER',16,342,28,92));
     btn('SHIFT',14,446,32,18,'#b9bcc0','SHIFT','#222',7);
-    /* groups */
-    ['A','B','C','D'].forEach(function(g,i){btn(g,62,278+i*48,34,40,'#8a8f96',g,'#fff',11);});
-    /* pads */
+    ['A','B','C','D'].forEach(function(n,i){btn(n,62,278+i*48,34,40,'#8a8f96',n,'#fff',11);});
     var P=[['p7','7','LEVEL'],['p8','8','PITCH'],['p9','9','TIME'],['p4','4','LPF'],['p5','5','HPF'],['p6','6','FX'],['p1','1','ATK'],['p2','2','REL'],['p3','3','PAN'],['pdot','.','TUNE'],['p0','0','VEL'],['pENTER','ENTER','MOD']];
-    P.forEach(function(p,i){var x=112+(i%3)*48,y=278+Math.floor(i/3)*48;
-      o.push('<text x="'+(x+20)+'" y="'+(y-2.5)+'" text-anchor="middle" font-size="6.2" font-weight="600" fill="#333"'+op(p[0])+' '+F+'>'+p[2]+'</text>');
-      btn(p[0],x,y,40,40,'#1e1e1e',p[1],'#fff',p[1].length>1?7:12);});
-    /* right side */
+    P.forEach(function(q,i){var x=112+(i%3)*48,y=278+Math.floor(i/3)*48;
+      o.push('<text class="el" data-k="'+q[0]+'" x="'+(x+20)+'" y="'+(y-2.5)+'" text-anchor="middle" font-size="6.2" font-weight="600" fill="#333" '+F+'>'+q[2]+'</text>');
+      btn(q[0],x,y,40,40,'#1e1e1e',q[1],'#fff',q[1].length>1?7:12);});
     btn('SAMPLE',262,278,36,24,'#f05a28','SAMPLE',null,7);
     btn('TIMING',310,278,36,24,'#2a2a2a','TIMING',null,7);
     btn('FX',262,326,36,24,'#2a2a2a','FX',null,10);
@@ -816,15 +830,81 @@ figure.dev figcaption{font-size:.9rem;color:var(--soft);margin-top:.3rem}
     btn('PLUS',310,376,36,34,'#eee','+','#222',14);
     btn('RECORD',262,424,36,38,'#f05a28','RECORD',null,7);
     btn('PLAY',310,424,36,38,'#8a8f96','PLAY',null,8.5);
-    return '<svg viewBox="0 0 360 488" role="img" aria-label="Drawing of the K.O. II seen from above">'+o.join('')+'</svg>';
+    return '<svg viewBox="0 0 360 488" role="img" aria-label="Drawing of the K.O. II seen from above">'+o.join('')+rings.join('')+'</svg>';
   }
+  /* light the first `count` keys of seq; number them when there is more than one */
+  function setLit(svg,seq,count,pop){
+    var order={},numbered=seq.length>1;
+    seq.slice(0,count).forEach(function(k,i){
+      if(k==='PADS'){PADNAMES.forEach(function(n){if(!(n in order))order[n]={i:i,badge:n==='p7'};});}
+      else order[k]={i:i,badge:true};
+    });
+    svg.classList.toggle('focus',seq.length>0);
+    [].forEach.call(svg.querySelectorAll('[data-k]'),function(e){
+      var k=e.getAttribute('data-k'),hit=order[k];
+      if(e.classList.contains('ring')){
+        var was=e.classList.contains('lit');
+        e.classList.toggle('lit',!!hit);
+        e.classList.toggle('num',!!hit&&numbered&&hit.badge);
+        e.classList.toggle('pop',!!hit&&!was&&!!pop);
+        if(hit)e.querySelector('text').textContent=hit.i+1;
+      }else e.classList.toggle('lit',!!hit);
+    });
+  }
+  function keysOf(li){
+    var d=li.getAttribute('data-keys');
+    if(d!==null)return d?d.split(','):[];
+    var out=[];
+    [].forEach.call(li.querySelectorAll('.txt kbd'),function(k){
+      if(k.closest('small'))return;
+      var t=k.textContent.trim(),n=KMAP[t]||(/^\d$/.test(t)?'p'+t:t);
+      if(out.indexOf(n)<0)out.push(n);
+    });
+    return out;
+  }
+  var reduce=false;try{reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}
+  var timer=null;
+  function moving(){return store.anim!==0&&!reduce;}
   views.forEach(function(v){
     var hi=SHOW[v.id];if(!hi)return;
     var f=document.createElement('figure');f.className='dev';
-    f.innerHTML=device(hi)+'<figcaption>'+(hi.length?'The magenta rings show the buttons you need here.':'Your K.O. II from above. Sockets and the power switch are on the top edge.')+'</figcaption>';
+    f.innerHTML=device()+'<figcaption><span></span><button type="button" class="say animbtn"></button></figcaption>';
+    f.querySelector('.animbtn').onclick=function(){store.anim=moving()?0:1;save();animate();};
     var after=v.querySelector('.goal')||v.querySelector('h2');
     after.parentNode.insertBefore(f,after.nextSibling);
+    setLit(f.querySelector('svg'),hi,hi.length);
+    f.querySelector('span').textContent=hi.length?'The magenta rings show the buttons for this page.':'Your K.O. II from above.';
+    f.querySelector('.animbtn').hidden=true;
   });
+  function animate(){
+    clearTimeout(timer);
+    var v=document.querySelector('.view.on');if(!v)return;
+    var f=v.querySelector('figure.dev');if(!f)return;
+    var svg=f.querySelector('svg'),cap=f.querySelector('span'),tog=f.querySelector('.animbtn');
+    var li=v.querySelector('ol.steps>li.now'),hi=SHOW[v.id];
+    if(!li||location.hash==='#print'){
+      var home=v.querySelector('.goal')||v.querySelector('.prog')||v.querySelector('h2');
+      home.parentNode.insertBefore(f,home.nextSibling);
+      svg.setAttribute('viewBox','0 0 360 488');setLit(svg,hi,hi.length);f.hidden=false;tog.hidden=true;
+      cap.textContent=hi.length?'The magenta rings show the buttons for this page.':'Your K.O. II from above.';
+      return;
+    }
+    var seq=keysOf(li);
+    if(!seq.length){f.hidden=true;return;}
+    f.hidden=false;li.appendChild(f);tog.hidden=reduce;
+    var full=seq.some(function(k){return TOP[k];});
+    svg.setAttribute('viewBox',full?'0 0 360 488':'0 210 360 278');
+    cap.textContent=seq.length>1?'Follow the numbers.':'This one.';
+    tog.textContent=moving()?'Stop animation':'Play animation';
+    if(!moving()){setLit(svg,seq,seq.length);return;}
+    var i=0;
+    (function tick(){
+      i++;
+      if(i>seq.length){i=0;setLit(svg,seq,0);timer=setTimeout(tick,500);return;}
+      setLit(svg,seq,i,true);
+      timer=setTimeout(tick,i===seq.length?1800:900);
+    })();
+  }
 
   /* progress bar on every page that has steps */
   views.forEach(function(v){
@@ -851,6 +931,7 @@ figure.dev figcaption{font-size:.9rem;color:var(--soft);margin-top:.3rem}
       r.href='#'+next.v.id;
       r.innerHTML=(next.d?'Carry on with mission '+num:'Start mission '+num)+'<small>'+t+(next.d?' · '+next.d+' of '+next.n+' steps done':'')+'</small>';
     }else{r.href='#mission-9';r.innerHTML='Every mission done!<small>Go and make music.</small>';}
+    animate();
     [].forEach.call(document.querySelectorAll('.missions a[data-m]'),function(a){
       var v=document.getElementById(a.getAttribute('data-m'));
       var all=v.querySelectorAll('ol.steps>li').length,d=v.querySelectorAll('ol.steps>li.done').length;
@@ -866,6 +947,7 @@ figure.dev figcaption{font-size:.9rem;color:var(--soft);margin-top:.3rem}
     views.forEach(function(v){v.classList.toggle('on',v===t);});
     try{if(canSpeak)speechSynthesis.cancel();}catch(e){}
     window.scrollTo(0,0);
+    animate();
   }
   window.addEventListener('hashchange',show);show();
 })();

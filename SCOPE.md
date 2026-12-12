@@ -50,7 +50,8 @@ A self-guided beginner guide to the teenage engineering EP-133 K.O. II (128 MB) 
 | Always know what is next | The next step has an orange edge; a progress bar shows steps done |
 | Easy to stop and return | Ticks are saved on the device; the home page offers "Carry on with mission N" |
 | Clear finish | A "Mission done" box appears when every step is ticked |
-| Low distraction | No animation, no sidebars, no adverts, nothing moving |
+| Follow along | In the web version the device drawing sits under the current step and lights the keys to press in magenta, in order, with numbers when there is more than one |
+| Low distraction | That key animation is the only movement; it has a Stop animation button and respects the reduced-motion setting. No sidebars, no adverts |
 | Safe to explore | Undo is taught early; the one destructive action is called out once, clearly |
 | Choice | Missions and bonus tricks can be done in any order after mission 1 |
 
