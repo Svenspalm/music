@@ -73,7 +73,7 @@ kbd{display:inline-block;font-family:var(--font);font-weight:600;font-size:.82em
   background:var(--key);color:var(--key-ink);border-radius:.4rem;padding:.05em .5em;margin:0 .1em;
   white-space:nowrap;line-height:1.6}
 
-.view{display:none}
+.view{display:none;scroll-margin-top:9rem}
 .view.on{display:block}
 .tag{display:inline-block;font-size:.9rem;font-weight:600;color:var(--accent);background:var(--accent-bg);
   border-radius:1rem;padding:.1rem .7rem;margin-bottom:.5rem}
@@ -1006,6 +1006,7 @@ figure.dev figcaption{display:flex;gap:.6rem;justify-content:space-between;align
     views.forEach(function(v){v.classList.toggle('on',v===t);});
     try{if(canSpeak)speechSynthesis.cancel();}catch(e){}
     window.scrollTo(0,0);
+    setTimeout(function(){window.scrollTo(0,0);},60);
     animate();
   }
   window.addEventListener('hashchange',show);show();
