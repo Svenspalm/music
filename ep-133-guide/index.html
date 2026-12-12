@@ -769,7 +769,7 @@ figure.dev figcaption{font-size:.9rem;color:var(--soft);margin-top:.3rem}
     hi.forEach(function(k){H[k]=1;});
     function on(n){return H[n]||(H.PADS&&/^p/.test(n));}
     function op(n){return any&&!on(n)?' opacity=".38"':'';}
-    function ring(n,x,y,w,h,r){return on(n)?'<rect class="ring" x="'+(x-4)+'" y="'+(y-4)+'" width="'+(w+8)+'" height="'+(h+8)+'" rx="'+(r||7)+'" fill="none" stroke="#ff3d00" stroke-width="4"/>':'';}
+    function ring(n,x,y,w,h,r){return on(n)?'<rect class="ring" x="'+(x-4)+'" y="'+(y-4)+'" width="'+(w+8)+'" height="'+(h+8)+'" rx="'+(r||7)+'" fill="none" stroke="#e6007e" stroke-width="5"/>':'';}
     function btn(n,x,y,w,h,fill,label,tc,fs){
       o.push('<g'+op(n)+'><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="4" fill="'+fill+'" stroke="#1b1b1b" stroke-width="1"/>'+
         (label?'<text x="'+(x+w/2)+'" y="'+(y+h/2+(fs||7)*.36)+'" text-anchor="middle" font-size="'+(fs||7)+'" font-weight="600" fill="'+(tc||'#fff')+'" '+F+'>'+label+'</text>':'')+'</g>'+ring(n,x,y,w,h));
@@ -821,7 +821,7 @@ figure.dev figcaption{font-size:.9rem;color:var(--soft);margin-top:.3rem}
   views.forEach(function(v){
     var hi=SHOW[v.id];if(!hi)return;
     var f=document.createElement('figure');f.className='dev';
-    f.innerHTML=device(hi)+'<figcaption>'+(hi.length?'The orange rings show the buttons you need here.':'Your K.O. II from above. Sockets and the power switch are on the top edge.')+'</figcaption>';
+    f.innerHTML=device(hi)+'<figcaption>'+(hi.length?'The magenta rings show the buttons you need here.':'Your K.O. II from above. Sockets and the power switch are on the top edge.')+'</figcaption>';
     var after=v.querySelector('.goal')||v.querySelector('h2');
     after.parentNode.insertBefore(f,after.nextSibling);
   });
